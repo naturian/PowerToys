@@ -11,6 +11,8 @@
     <MajorUpgrade Schedule="afterInstallInitialize"
                   DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="mszip" />
+    <!-- Upstream can lower a file version (Microsoft.WinUI.dll in 0.103). Always reinstall files, otherwise an upgrade removes them. -->
+    <Property Id="REINSTALLMODE" Value="amus" />
     <Property Id="ARPNOMODIFY" Value="1" />
     <Property Id="ARPPRODUCTICON" Value="ModuleIcon.exe" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/naturian/PowerToys" />
