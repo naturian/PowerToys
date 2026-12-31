@@ -248,7 +248,7 @@
     <value>Als PNG-Datei einfügen</value>
   </data>
   <data name="PasteAsJpgFile" xml:space="preserve">
-    <value>Als JPG-Datei einfügen</value>
+    <value>Als .jpg-Datei einfügen</value>
   </data>
   <data name="PasteAsHtmlFile" xml:space="preserve">
     <value>Als HTML-Datei einfügen</value>

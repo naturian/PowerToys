@@ -103,7 +103,7 @@
     <value>Fehler beim Analysieren von Arbeitsbereichsdaten.</value>
   </data>
   <data name="Height" xml:space="preserve">
-    <value>Größe</value>
+    <value>Höhe</value>
   </data>
   <data name="HoursAgo" xml:space="preserve">
     <value>Stunden her</value>
@@ -196,10 +196,10 @@
     <value>Vorschau des Arbeitsbereichslayouts</value>
   </data>
   <data name="WorkspaceSaveError.Message" xml:space="preserve">
-    <value>Ihre Änderungen am Arbeitsbereich konnten nicht gespeichert werden. Versuchen Sie es noch einmal.</value>
+    <value>Ihre Änderungen am Arbeitsbereich konnten nicht gespeichert werden. Versuchen Sie es noch mal.</value>
   </data>
   <data name="WorkspaceReadFailureBar.Title" xml:space="preserve">
-    <value>Es konnten nicht alle Arbeitsbereiche geladen werden</value>
+    <value>Nicht alle Arbeitsbereiche konnten geladen werden</value>
   </data>
   <data name="ReloadWorkspacesAction.Content" xml:space="preserve">
     <value>Erneut versuchen</value>
@@ -208,25 +208,25 @@
     <value>Der Arbeitsbereich wurde auf dem Datenträger geändert</value>
   </data>
   <data name="WorkspaceSaveConflictBar.Message" xml:space="preserve">
-    <value>Laden Sie neu, um die zuletzt gespeicherten Arbeitsbereiche zu verwenden. Dabei werden Ihre nicht gespeicherten Änderungen verworfen.</value>
+    <value>Laden Sie die Seite neu, um die zuletzt gespeicherten Arbeitsbereiche zu verwenden. Dabei werden alle nicht gespeicherten Änderungen verworfen.</value>
   </data>
   <data name="DiscardAndReloadWorkspaceAction.Content" xml:space="preserve">
-    <value>Änderungen verwerfen und neu laden</value>
+    <value>Verwerfen von Änderungen und erneutes Laden</value>
   </data>
   <data name="ShortcutNameConflictAfterSave" xml:space="preserve">
-    <value>Ihr Arbeitsbereich wurde gespeichert, aber der Name der Desktopverknüpfung wird bereits verwendet. Wählen Sie einen anderen Arbeitsbereichsnamen, oder benennen Sie das vorhandene Desktopelement um. Wählen Sie dann „Desktopverknüpfung erstellen“, und speichern Sie erneut.</value>
+    <value>Ihr Arbeitsbereich wurde gespeichert, aber der Name der Desktopverknüpfung wird bereits verwendet. Wählen Sie einen anderen Arbeitsbereichsnamen aus, oder benennen Sie das vorhandene Desktopelement um. Wählen Sie dann "Desktopverknüpfung erstellen" aus, und speichern Sie erneut.</value>
   </data>
   <data name="ShortcutUpdateFailedAfterSave" xml:space="preserve">
-    <value>Ihr Arbeitsbereich wurde gespeichert, aber PowerToys konnte die Desktopverknüpfung nicht vollständig aktualisieren. Öffnen Sie den Arbeitsbereich erneut, wählen Sie die gewünschte Verknüpfungseinstellung, und speichern Sie noch einmal.</value>
+    <value>Ihr Arbeitsbereich wurde gespeichert, aber PowerToys konnte die Aktualisierung der Desktopverknüpfung nicht abschließen. Öffnen Sie den Arbeitsbereich erneut, wählen Sie die gewünschte Verknüpfungseinstellung aus, und speichern Sie erneut.</value>
   </data>
   <data name="ShortcutCleanupPendingAfterDelete" xml:space="preserve">
     <value>Ihr Arbeitsbereich wurde gelöscht. PowerToys versucht erneut, die Desktopverknüpfung zu entfernen.</value>
   </data>
   <data name="ShortcutTrackingFailedBeforeSave" xml:space="preserve">
-    <value>PowerToys konnte die vorhandene Desktopverknüpfung nicht erfassen. Daher wurde Ihre Änderung am Arbeitsbereich nicht gespeichert. Versuchen Sie es noch einmal.</value>
+    <value>PowerToys konnte die vorhandene Desktopverknüpfung nicht aufzeichnen, sodass Ihre Arbeitsbereichsänderung nicht gespeichert wurde. Versuchen Sie es noch einmal.</value>
   </data>
   <data name="WorkspaceMissingMonitor.Message" xml:space="preserve">
-    <value>Das gespeicherte Anzeigelayout ist ungültig. Ordnen Sie Ihre Fenster an, und erfassen Sie den aktuellen Desktop erneut, um es zu aktualisieren.</value>
+    <value>Das gespeicherte Anzeigelayout ist ungültig. Ordnen Sie Ihre Fenster an, und erfassen Sie den aktuellen Desktop erneut, um ihn zu aktualisieren.</value>
   </data>
   <data name="RecaptureCurrentLayoutButton.Content" xml:space="preserve">
     <value>Aktuelles Layout erneut erfassen</value>
@@ -342,10 +342,10 @@
   <data name="LaunchAsAdminLabel.Content" xml:space="preserve">
     <value>Als Administrator starten</value>
   </data>
-	<data name="PositionHeader.Header" xml:space="preserve">
+  <data name="PositionHeader.Header" xml:space="preserve">
     <value>Position</value>
   </data>
-<data name="LaunchBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+  <data name="LaunchBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Starten</value>
   </data>
   <data name="LaunchLabel.Text" xml:space="preserve">
@@ -358,7 +358,7 @@
     <value>Links</value>
   </data>
   <data name="TopLabel.Text" xml:space="preserve">
-    <value>Oben</value>
+    <value>Top</value>
   </data>
   <data name="WidthLabel.Text" xml:space="preserve">
     <value>Breite</value>
@@ -367,10 +367,10 @@
     <value>Höhe</value>
   </data>
   <data name="CapturingLabel.Text" xml:space="preserve">
-    <value>WIRD ERFASST</value>
+    <value>ERFASSEN</value>
   </data>
   <data name="CapturedAppList" xml:space="preserve">
-    <value>Liste der erfassten Anwendungen</value>
+    <value>Liste erfasster Anwendungen</value>
   </data>
   <data name="Screen" xml:space="preserve">
     <value>Bildschirm</value>
@@ -400,13 +400,13 @@
     <value>Fensterposition</value>
   </data>
   <data name="LaunchAsAdminCard.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Als Administrator starten</value>
+    <value>Als Admin starten</value>
   </data>
   <data name="LeftTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Links</value>
   </data>
   <data name="TopTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Oben</value>
+    <value>Top</value>
   </data>
   <data name="WidthTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Breite</value>
@@ -418,6 +418,6 @@
     <value>Speichern</value>
   </data>
   <data name="CapturedAppListControl.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Liste der erfassten Anwendungen</value>
+    <value>Liste erfasster Anwendungen</value>
   </data>
 </root>

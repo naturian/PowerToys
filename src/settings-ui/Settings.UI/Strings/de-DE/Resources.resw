@@ -345,11 +345,11 @@
     <value>Verbinden</value>
   </data>
   <data name="MouseWithoutBorders_SettingsSyncErrorInfoBar.Title" xml:space="preserve">
-    <value>Die Anforderung an „Maus ohne Grenzen“ konnte nicht abgeschlossen werden</value>
+    <value>Die Anforderung "Maus ohne Grenzen" konnte nicht abgeschlossen werden</value>
     <comment>"Mouse Without Borders" is a product name</comment>
   </data>
   <data name="MouseWithoutBorders_SettingsSyncErrorInfoBar.Message" xml:space="preserve">
-    <value>Stellen Sie sicher, dass „Maus ohne Grenzen“ aktiviert ist und ausgeführt wird, und versuchen Sie es dann noch einmal.</value>
+    <value>Stellen Sie sicher, dass Mouse Without Borders aktiviert ist und ausgeführt wird, und versuchen Sie es dann erneut.</value>
     <comment>"Mouse Without Borders" is a product name</comment>
   </data>
   <data name="MouseWithoutBorders_UninstallService.Header" xml:space="preserve">
@@ -1318,7 +1318,7 @@ opera.exe</value>
   <data name="StartupAndPermissions.Header" xml:space="preserve">
     <value>Start &amp; Berechtigungen</value>
   </data>
-	<data name="General_SettingsBackupAndRestoreTitle.Header" xml:space="preserve">
+  <data name="General_SettingsBackupAndRestoreTitle.Header" xml:space="preserve">
     <value>Sichern und Wiederherstellen</value>
   </data>
   <data name="General_SettingsBackupAndRestore.Header" xml:space="preserve">
@@ -2330,14 +2330,14 @@ Mit 💗 von Microsoft und der PowerToys-Community erstellt.</value>
     <value>Als PNG-Datei einfügen</value>
   </data>
   <data name="PasteAsJpgFile.Header" xml:space="preserve">
-    <value>Als JPG-Datei einfügen</value>
+    <value>Als .jpg-Datei einfügen</value>
   </data>
   <data name="PasteAsJpgQuality.Header" xml:space="preserve">
     <value>JPEG-Qualitätsstufe</value>
     <comment>JPEG is the image compression format, used when pasting the clipboard image as a .jpg file</comment>
   </data>
   <data name="PasteAsJpgQuality.Description" xml:space="preserve">
-    <value>Höhere Werte ergeben eine bessere Bildqualität, aber größere Dateien</value>
+    <value>Höhere Werte sorgen für eine bessere Bildqualität, aber auch für größere Dateien</value>
     <comment>Describes the JPEG quality level slider</comment>
   </data>
   <data name="PasteAsHtmlFile.Header" xml:space="preserve">
@@ -2626,10 +2626,10 @@ Klicken Sie von dort aus einfach auf eine der unterstützten Dateien im Explorer
     <value>Diese Einstellung ist nur verfügbar, wenn der PC aktiv bleibt</value>
   </data>
   <data name="Awake_AllowDisplayOffWhileLockedSettingsCard.Header" xml:space="preserve">
-    <value>Ausschalten des Bildschirms bei gesperrtem Gerät zulassen</value>
+    <value>Deaktivieren des Bildschirms während der Sperrung zulassen</value>
   </data>
   <data name="Awake_AllowDisplayOffWhileLockedSettingsCard.Description" xml:space="preserve">
-    <value>Wenn diese Option deaktiviert ist, bleibt „Bildschirm eingeschaltet lassen“ auch bei gesperrtem Windows wirksam. Auf Systemen mit modernem Standby kann Windows den Bildschirm trotzdem ausschalten.</value>
+    <value>Wenn diese Option deaktiviert ist, bleibt "Bildschirm eingeschaltet" wirksam, während Windows gesperrt ist. Auf Modern Standby-Systemen kann Windows den Bildschirm weiterhin ausschalten.</value>
   </data>
   <data name="Awake_ExpirationSettingsExpander.Description" xml:space="preserve">
     <value>Benutzerdefinierten Aktivierungszustand bis zu einem bestimmten Datum und einer bestimmten Uhrzeit beibehalten</value>
@@ -2982,7 +2982,7 @@ Klicken Sie von dort aus einfach auf eine der unterstützten Dateien im Explorer
     <value>Deaktivieren des Umschließens bei Verwendung eines einzelnen Monitors</value>
   </data>
   <data name="MouseUtils_CursorWrap_DisableInGameMode.Content" xml:space="preserve">
-    <value>Nicht aktivieren, wenn der Spielemodus eingeschaltet ist</value>
+    <value>Nicht aktivieren, wenn der Spielemodus aktiviert ist</value>
     <comment>"Game mode" is the Windows feature to prevent notification when playing a game.</comment>
   </data>
   <data name="MouseUtils_CursorWrap_WrapMode.Header" xml:space="preserve">
@@ -3825,26 +3825,26 @@ Aktivieren Sie dies, indem Sie die Taste für das Zeichen gedrückt halten, dem 
     <value>Transformieren Sie Ihre Zwischenablageinhalte mit der Leistungsfähigkeit von KI. Ein Cloud- oder lokaler Endpunkt ist erforderlich.</value>
   </data>
   <data name="AdvancedPaste_AIComplianceNotice.Text" xml:space="preserve">
-    <value>Die Wahl des Agents und des Modells liegt ganz bei Ihnen. Sie sind dafür verantwortlich, zu prüfen, ob Ihre Wahl für die Verwendung in Ihrer Region geeignet ist.</value>
+    <value>Die Wahl des Agenten und des Modells liegt ganz bei Ihnen. Sie sind dafür verantwortlich, zu überprüfen, ob Ihre Auswahl für die Verwendung in Ihrer Region geeignet ist.</value>
   </data>
   <data name="AdvancedPaste_AIComplianceLearnMore.Text" xml:space="preserve">
     <value>Weitere Informationen.</value>
   </data>
   <data name="AdvancedPaste_AIComplianceDialog.Title" xml:space="preserve">
-    <value>KI-Agents und -Modelle</value>
+    <value>KI-Agents und Modelle</value>
   </data>
   <data name="AdvancedPaste_AIComplianceDialog.CloseButtonText" xml:space="preserve">
     <value>Schließen</value>
   </data>
   <data name="AdvancedPaste_AIComplianceModelNotice" xml:space="preserve">
-    <value>Welche von Ihnen gehosteten KI-Agents und -Modelle Sie verbinden, entscheiden Sie selbst. Wenn Sie einen Agent oder ein Modell eines Drittanbieters wählen, wird dieser bzw. dieses möglicherweise nicht von Microsoft bereitgestellt, gehostet, betrieben oder überwacht. Wenn Sie {0} verwenden, um mit einem von Ihnen gehosteten Agent oder Modell zu interagieren, geschieht dies auf eigenes Risiko.</value>
+    <value>Sie haben die Wahl zwischen KI-Agents und -Modellen, die Sie hosten und mit denen Sie eine Verbindung herstellen möchten. Wenn Sie sich für einen Drittanbieter-Agent oder ein Modell entscheiden, darf Microsoft diese nicht bereitstellen, hosten, betreiben oder überwachen. Wenn Sie {0} verwenden, um mit einem Agent oder Modell zu interagieren, das Sie hosten, tun Sie dies auf eigenes Risiko.</value>
     <comment>{0} is the localized product name from AdvancedPaste.ModuleTitle.</comment>
   </data>
   <data name="AdvancedPaste_AIComplianceModelResponsibilities.Text" xml:space="preserve">
-    <value>Wenn Sie ein Drittanbietermodell wählen, werden dessen Antworten von Microsoft weder gefiltert noch moderiert oder überprüft. Sie sind dafür verantwortlich, eigene Lösungen für Herkunftsnachweise von Inhalten und Maßnahmen für verantwortungsvolle KI umzusetzen, etwa Systemprompts, Inhaltsfilter oder andere Sicherheitssysteme, und Ausgaben vor der Verwendung zu überprüfen oder sicherzustellen, dass das gewählte Modell diese Lösungen für Sie umsetzt.</value>
+    <value>Wenn Sie ein Drittanbietermodell auswählen, filtert, moderiert oder validiert Microsoft keine Modellantworten. Sie sind verantwortlich für die Implementierung Ihrer eigenen Lösungen für die Inhaltsherkunft, verantwortungsvolle KI-Abhilfemaßnahmen wie Systemaufforderungen, Inhaltsfilter oder andere Sicherheitssysteme sowie für die Überprüfung der Ausgabe, bevor Sie sie verwenden. oder die Feststellung, dass Ihr ausgewähltes Modell diese Lösungen in Ihrem Namen implementiert.</value>
   </data>
   <data name="AdvancedPaste_AIComplianceRegionalResponsibilities.Text" xml:space="preserve">
-    <value>Sie sind außerdem dafür verantwortlich, dass Ihre Nutzung den geltenden KI-Vorschriften, Anforderungen an die Datenverarbeitung und Verpflichtungen zur Datenresidenz entspricht.</value>
+    <value>Sie sind außerdem dafür verantwortlich, sicherzustellen, dass Ihre Nutzung allen geltenden KI-Vorschriften, Anforderungen an die Datenverarbeitung und/oder Verpflichtungen zur Datenresidenz entspricht.</value>
   </data>
   <data name="AdvancedPaste_EnableAISettingsCardDescriptionLearnMore.Content" xml:space="preserve">
     <value>Weitere Informationen</value>
@@ -5319,10 +5319,10 @@ Drücken Sie **{0}**, um DemoType zurückzusetzen und von Anfang an zu beginnen.
     <value>Durchsuchen</value>
   </data>
   <data name="ZoomIt_DemoType_File_ClearButton.Content" xml:space="preserve">
-    <value>Löschen</value>
+    <value>Klar</value>
   </data>
   <data name="ZoomIt_DemoType_File_ClearButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>DemoType-Eingabedatei entfernen</value>
+    <value>DemoType-Eingabedatei löschen</value>
   </data>
   <data name="ZoomIt_DemoType_File_EmptyDescription" xml:space="preserve">
     <value>Keine Eingabedatei ausgewählt</value>
@@ -5851,7 +5851,7 @@ Die Schriftart des Pausentimers entspricht der Textschriftart.</value>
   <data name="UpdateAvailableInfoBar.Title" xml:space="preserve">
     <value>Update verfügbar</value>
   </data>
-	<data name="GeneralVersion.Text" xml:space="preserve">
+  <data name="GeneralVersion.Text" xml:space="preserve">
     <value>Version</value>
   </data>
   <data name="LearnWhatsNew.Text" xml:space="preserve">
@@ -5988,13 +5988,13 @@ Die Schriftart des Pausentimers entspricht der Textschriftart.</value>
     <value>Aktivieren des PowerDisplay-Moduls für die Verwendung des automatischen Monitorprofilwechsels</value>
   </data>
   <data name="LightSwitch_PowerDisplayDisabledWarningBar.Message" xml:space="preserve">
-    <value />
+    <value></value>
   </data>
   <data name="PowerDisplay_Monitor_Diagnostics.Header" xml:space="preserve">
-    <value>Monitordiagnose</value>
+    <value>Überwachungsdiagnose</value>
   </data>
   <data name="PowerDisplay_Monitor_Diagnostics.Description" xml:space="preserve">
-    <value>Kopiert Monitordetails, erkannte Funktionen und VCP-Codes zur Problembehandlung in die Zwischenablage.</value>
+    <value>Kopieren Sie Monitordetails, erkannte Funktionen und VCP-Codes zur Problembehandlung in die Zwischenablage.</value>
   </data>
   <data name="PowerDisplay_Monitor_Diagnostics_CopyText.Text" xml:space="preserve">
     <value>Diagnose kopieren</value>
@@ -6341,7 +6341,7 @@ Die Schriftart des Pausentimers entspricht der Textschriftart.</value>
     <value>Drehungssteuerelement anzeigen</value>
   </data>
   <data name="PowerDisplay_Monitor_EnableRefreshRate.Content" xml:space="preserve">
-    <value>Steuerung der Bildwiederholfrequenz anzeigen</value>
+    <value>Steuerelement für die Aktualisierungsrate anzeigen</value>
   </data>
   <data name="PowerDisplay_Monitor_EnableColorTemperature.Content" xml:space="preserve">
     <value>Farbtemperaturschalter anzeigen</value>
