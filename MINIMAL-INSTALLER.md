@@ -84,7 +84,7 @@ restoration so that restore and compilation use the same packages.
 
 Prerequisites follow the upstream repository, including Visual Studio 2022 17.4+ or Visual
 Studio 2026 with the C++ desktop workload, the required Windows SDK, the exact .NET SDK pinned
-in `global.json` (11.0.100), Node.js 20 or later for the Monaco editor bundle, and initialized
+in `global.json` (11.0.101), Node.js 20 or later for the Monaco editor bundle, and initialized
 submodules. The selected upstream version determines the required toolchain.
 
 ## Module filtering
