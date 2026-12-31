@@ -1,6 +1,6 @@
 # Standalone PowerToys module assessment
 
-As of November 5, 2026, ten experimental portable packages are available on branch
+Ten experimental portable packages are maintained on branch
 `codex/portable-first-modules`. They include FancyZones, Color Picker, Text Extractor,
 Image Resizer, Power Display, Always On Top, File Locksmith, Peek, Crop And Lock, and
 Advanced Paste with AI blocked. Each has German graphical settings and tray controls.
@@ -17,7 +17,7 @@ The assessment below records the upstream starting conditions and the work requi
 standalone modules. Its stable comparison baseline is tag `v0.102.3001`, commit
 `a00b2bce7403f0a48efe5cbb6671074e01f27824`, released on October 27, 2026. The entry points
 examined in the earlier `0.102.2883.0` checkout were compared with that tag and had matching
-startup requirements. The assessment is based on source inspection. Package execution tests
+startup requirements. The branch has since moved to `v0.103.3551`. The assessment is based on source inspection. Package execution tests
 for the ten implemented modules are reported separately in the portable release notes.
 [Microsoft release](https://github.com/microsoft/PowerToys/releases/tag/v0.102.3001).
 

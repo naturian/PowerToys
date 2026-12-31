@@ -10,6 +10,7 @@
   <ItemGroup>
     <PackageReference Include="System.IO.Abstractions" />
     <InternalsVisibleTo Include="FancyZonesEditor.UnitTests" />
+    <Compile Include="$(RepoRoot)src\common\Portable\PortableData.cs" Link="PortableData.cs" />
   </ItemGroup>
 
   <PropertyGroup>

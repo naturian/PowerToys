@@ -20,6 +20,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="..\Portable\PortableData.cs" Link="Portable\PortableData.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="ManagedCommon.UnitTests" />
   </ItemGroup>
 
