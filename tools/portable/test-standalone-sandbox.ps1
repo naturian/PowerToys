@@ -155,7 +155,7 @@ try {
         throw 'Installation started module profile initialization as SYSTEM.'
     }
     'Runtime' | Set-Content -LiteralPath $progressPath -Encoding ascii
-    & $startupTest -BuildRoot $installRoot -ReceiptPath 'C:\Results\startup.json' -Background
+    & $startupTest -BuildRoot $installRoot -Modules @($packages.module) -ReceiptPath 'C:\Results\startup.json' -Background
 
     foreach ($package in $packages) {
         $directory = Join-Path $installRoot $package.module
