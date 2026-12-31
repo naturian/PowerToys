@@ -125,6 +125,18 @@ namespace Microsoft.PowerToys.Settings.UI.Views
             }
         }
 
+        private void CopyMonitorDiagnostics_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button button && button.Tag is MonitorInfo monitor)
+            {
+                var diagnosticsText = monitor.GetDiagnosticsAsText();
+
+                var dataPackage = new DataPackage();
+                dataPackage.SetText(diagnosticsText);
+                Clipboard.SetContent(dataPackage);
+            }
+        }
+
         // Profile button event handlers
         private void PowerDisplayPage_SizeChanged(object sender, SizeChangedEventArgs e)
         {
@@ -394,7 +406,7 @@ namespace Microsoft.PowerToys.Settings.UI.Views
 
         private async void AddProfileButton_Click(object sender, RoutedEventArgs e)
         {
-            if (ViewModel.Monitors == null || ViewModel.Monitors.Count == 0)
+            if (!ViewModel.CanAddProfile || ViewModel.Monitors == null || ViewModel.Monitors.Count == 0)
             {
                 return;
             }

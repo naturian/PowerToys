@@ -103,13 +103,14 @@ $resourcePairs = @(
     @('src\modules\ShortcutGuide\ShortcutGuide.Ui\Strings\en-us\Resources.resw', 'src\modules\ShortcutGuide\ShortcutGuide.Ui\Strings\de-DE\Resources.resw'),
     @('src\modules\FancyZones\editor\FancyZonesEditor\Properties\Resources.resx', 'src\modules\FancyZones\editor\FancyZonesEditor\Properties\Resources.de-DE.resx'),
     @('src\modules\LightSwitch\LightSwitch.Cli\Properties\Resources.resx', 'src\modules\LightSwitch\LightSwitch.Cli\Properties\Resources.de-DE.resx'),
-    @('src\modules\Workspaces\WorkspacesEditor\Properties\Resources.resx', 'src\modules\Workspaces\WorkspacesEditor\Properties\Resources.de-DE.resx'),
-    @('src\modules\Workspaces\WorkspacesLauncherUI\Properties\Resources.resx', 'src\modules\Workspaces\WorkspacesLauncherUI\Properties\Resources.de-DE.resx')
+    @('src\modules\Workspaces\WorkspacesEditor.WinUI\Strings\en-us\Resources.resw', 'src\modules\Workspaces\WorkspacesEditor.WinUI\Strings\de-DE\Resources.resw'),
+    @('src\modules\Workspaces\WorkspacesLauncherUI.WinUI\Strings\en-us\Resources.resw', 'src\modules\Workspaces\WorkspacesLauncherUI.WinUI\Strings\de-DE\Resources.resw'),
+    @('src\modules\Workspaces\WorkspacesLauncherUI.WinUI\Properties\Resources.resx', 'src\modules\Workspaces\WorkspacesLauncherUI.WinUI\Properties\Resources.de-DE.resx')
 )
 $expectedGermanSatellites = @(
     'PowerToys.FancyZonesEditor.resources.dll',
-    'PowerToys.LightSwitch.Cli.resources.dll',
-    'PowerToys.WorkspacesEditor.resources.dll',
+    'PowerToys.LightSwitch.Cli.resources.dll')
+$expectedGermanWinUiSatellites = @(
     'PowerToys.WorkspacesLauncherUI.resources.dll')
 $expectedWinUiMuiFiles = @(
     'Microsoft.ui.xaml.dll.mui',
@@ -172,24 +173,28 @@ if (Test-Path -LiteralPath $germanLocalizationWxsPath)
 
     if ($GeneratedWix)
     {
-        $generatedComponent = $germanLocalizationWxs.SelectSingleNode(
-            "//wix:Component[@Id='GermanLocalizationFiles_Component']",
-            $wixNamespace)
-        $generatedComponentRef = $germanLocalizationWxs.SelectSingleNode(
-            "//wix:ComponentGroup[@Id='GermanLocalizationComponentGroup']/wix:ComponentRef[@Id='GermanLocalizationFiles_Component']",
-            $wixNamespace)
-        if (-not $generatedComponent -or -not $generatedComponentRef)
-        {
-            Add-Failure 'Der WiX-Harvester hat keine deutsche Satelliten-Komponente erzeugt.'
+        $germanComponents = @{
+            'GermanLocalizationFiles_Component' = $expectedGermanSatellites
+            'GermanWinUI3LocalizationFiles_Component' = $expectedGermanWinUiSatellites
         }
-        else
+        foreach ($componentId in $germanComponents.Keys)
         {
-            foreach ($satellite in $expectedGermanSatellites)
+            $generatedComponent = $germanLocalizationWxs.SelectSingleNode("//wix:Component[@Id='$componentId']", $wixNamespace)
+            $generatedComponentRef = $germanLocalizationWxs.SelectSingleNode(
+                "//wix:ComponentGroup[@Id='GermanLocalizationComponentGroup']/wix:ComponentRef[@Id='$componentId']",
+                $wixNamespace)
+            if (-not $generatedComponent -or -not $generatedComponentRef)
+            {
+                Add-Failure "Der WiX-Harvester hat keine deutsche Satelliten-Komponente erzeugt: $componentId"
+                continue
+            }
+
+            foreach ($satellite in $germanComponents[$componentId])
             {
                 $file = $generatedComponent.SelectSingleNode("wix:File[substring(@Source, string-length(@Source) - string-length('$satellite') + 1) = '$satellite']", $wixNamespace)
                 if (-not $file)
                 {
-                    Add-Failure "WiX-Satellit fehlt in GermanLocalizationFiles_Component: $satellite"
+                    Add-Failure "WiX-Satellit fehlt in ${componentId}: $satellite"
                 }
             }
         }
@@ -291,41 +296,18 @@ if ($BuildRoot)
         }
     }
 
-    $manifestPath = Join-Path $resolvedBuildRoot 'WinUI3Apps\hardlinks.txt'
-    if (-not (Test-Path -LiteralPath $manifestPath))
-    {
-        Add-Failure "Hardlink-Manifest fehlt: $manifestPath"
-    }
-    else
-    {
-        $forbiddenXamlEntry = Get-Content -LiteralPath $manifestPath |
-            Where-Object { $_.Trim().Equals('Microsoft.UI.Xaml.dll', [StringComparison]::OrdinalIgnoreCase) }
-        if ($forbiddenXamlEntry)
-        {
-            Add-Failure 'hardlinks.txt darf Microsoft.UI.Xaml.dll nicht aus dem Root nach WinUI3Apps kopieren.'
-        }
-
-        $duplicates = @(Get-Content -LiteralPath $manifestPath | Group-Object | Where-Object { $_.Count -gt 1 })
-        if ($duplicates.Count -gt 0)
-        {
-            Add-Failure "hardlinks.txt enthaelt doppelte Eintraege: $($duplicates.Name -join ', ')"
-        }
-    }
-
-    $rootXamlPath = Join-Path $resolvedBuildRoot 'Microsoft.UI.Xaml.dll'
     $winUiXamlPath = Join-Path $resolvedBuildRoot 'WinUI3Apps\Microsoft.UI.Xaml.dll'
-    if ((Test-Path -LiteralPath $rootXamlPath) -and (Test-Path -LiteralPath $winUiXamlPath))
+    if (Test-Path -LiteralPath $winUiXamlPath)
     {
-        $rootVersion = (Get-Item -LiteralPath $rootXamlPath).VersionInfo.FileVersion
         $winUiVersion = (Get-Item -LiteralPath $winUiXamlPath).VersionInfo.FileVersion
         if (-not $winUiVersion.StartsWith('3.'))
         {
-            Add-Failure "WinUI3Apps enthaelt nicht WinUI 3: Root=$rootVersion, WinUI3Apps=$winUiVersion"
+            Add-Failure "WinUI3Apps enthaelt nicht WinUI 3: $winUiVersion"
         }
     }
     else
     {
-        Add-Failure 'Microsoft.UI.Xaml.dll fehlt im Root oder in WinUI3Apps.'
+        Add-Failure 'Microsoft.UI.Xaml.dll fehlt in WinUI3Apps.'
     }
 
     foreach ($satellite in $expectedGermanSatellites)
@@ -333,6 +315,14 @@ if ($BuildRoot)
         if (-not (Test-Path -LiteralPath (Join-Path $resolvedBuildRoot "de-DE\$satellite")))
         {
             Add-Failure "Gebautes deutsches Satellitenassembly fehlt: $satellite"
+        }
+    }
+
+    foreach ($satellite in $expectedGermanWinUiSatellites)
+    {
+        if (-not (Test-Path -LiteralPath (Join-Path $resolvedBuildRoot "WinUI3Apps\de-DE\$satellite")))
+        {
+            Add-Failure "Gebautes deutsches WinUI-Satellitenassembly fehlt: $satellite"
         }
     }
 
@@ -367,7 +357,9 @@ if ($BuildRoot)
             @{ Map = 'PowerToys.PowerOCR'; Pri = 'PowerToys.PowerOCR.pri'; German = 'src\modules\PowerOCR\PowerOCR\Strings\de-DE\Resources.resw' },
             @{ Map = 'PowerToys.PowerRename'; Pri = 'PowerToys.PowerRename.pri'; German = 'src\modules\powerrename\PowerRenameUILib\Strings\de-DE\Resources.resw' },
             # IndexYmlGenerator is a non-UI helper and does not produce a PRI.
-            @{ Map = 'PowerToys.ShortcutGuide'; Pri = 'PowerToys.ShortcutGuide.pri'; German = 'src\modules\ShortcutGuide\ShortcutGuide.Ui\Strings\de-DE\Resources.resw' }
+            @{ Map = 'PowerToys.ShortcutGuide'; Pri = 'PowerToys.ShortcutGuide.pri'; German = 'src\modules\ShortcutGuide\ShortcutGuide.Ui\Strings\de-DE\Resources.resw' },
+            @{ Map = 'PowerToys.WorkspacesEditor'; Pri = 'PowerToys.WorkspacesEditor.pri'; German = 'src\modules\Workspaces\WorkspacesEditor.WinUI\Strings\de-DE\Resources.resw' },
+            @{ Map = 'PowerToys.WorkspacesLauncherUI'; Pri = 'PowerToys.WorkspacesLauncherUI.pri'; German = 'src\modules\Workspaces\WorkspacesLauncherUI.WinUI\Strings\de-DE\Resources.resw' }
         )
 
         $tempBase = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\') + '\'

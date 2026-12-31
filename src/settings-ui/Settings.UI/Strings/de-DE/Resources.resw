@@ -326,6 +326,12 @@
   <data name="MouseWithoutBorders_CopyMachineName.Text" xml:space="preserve">
     <value>In Zwischenablage</value>
   </data>
+  <data name="MouseWithoutBorders_CopyMachineNameButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Computernamen kopieren</value>
+  </data>
+  <data name="MouseWithoutBorders_SecurityKeyTextBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sicherheitsschlüssel</value>
+  </data>
   <data name="MouseWithoutBorders_ReconnectButton.Text" xml:space="preserve">
     <value>Aktualisieren von Verbindungen</value>
   </data>
@@ -337,6 +343,14 @@
   </data>
   <data name="MouseWithoutBorders_Connect.Content" xml:space="preserve">
     <value>Verbinden</value>
+  </data>
+  <data name="MouseWithoutBorders_SettingsSyncErrorInfoBar.Title" xml:space="preserve">
+    <value>Die Anforderung an „Maus ohne Grenzen“ konnte nicht abgeschlossen werden</value>
+    <comment>"Mouse Without Borders" is a product name</comment>
+  </data>
+  <data name="MouseWithoutBorders_SettingsSyncErrorInfoBar.Message" xml:space="preserve">
+    <value>Stellen Sie sicher, dass „Maus ohne Grenzen“ aktiviert ist und ausgeführt wird, und versuchen Sie es dann noch einmal.</value>
+    <comment>"Mouse Without Borders" is a product name</comment>
   </data>
   <data name="MouseWithoutBorders_UninstallService.Header" xml:space="preserve">
     <value>Dienst deinstallieren</value>
@@ -564,7 +578,7 @@ opera.exe</value>
     <value>Versuchen Sie, die Verbindung wiederherzustellen, wenn die Verbindung unterbrochen wird.</value>
   </data>
   <data name="MouseWithoutBorders_Switch2AllPcShortcut.Header" xml:space="preserve">
-    <value>Steuern, dass alle Computevorgänge einmal ausgeführt werden</value>
+    <value>Alle Computer gleichzeitig steuern</value>
   </data>
   <data name="Shell_Welcome.Content" xml:space="preserve">
     <value>Erste Schritte</value>
@@ -1304,7 +1318,7 @@ opera.exe</value>
   <data name="StartupAndPermissions.Header" xml:space="preserve">
     <value>Start &amp; Berechtigungen</value>
   </data>
-  <data name="General_SettingsBackupAndRestoreTitle.Header" xml:space="preserve">
+	<data name="General_SettingsBackupAndRestoreTitle.Header" xml:space="preserve">
     <value>Sichern und Wiederherstellen</value>
   </data>
   <data name="General_SettingsBackupAndRestore.Header" xml:space="preserve">
@@ -2250,15 +2264,15 @@ Mit 💗 von Microsoft und der PowerToys-Community erstellt.</value>
     <value>Auf Standardtonhöhe zurücksetzen</value>
     <comment>Tooltip for button that clears the provider selection back to default</comment>
   </data>
-  <data name="AdvancedPaste_ClearProviderSelection.AutomationProperties.Name" xml:space="preserve">
-    <value>Auf Standardtonhöhe zurücksetzen</value>
+  <data name="AdvancedPaste_ClearProviderSelection.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Auf Standardanbieter zurücksetzen</value>
     <comment>Accessible name for button that clears the provider selection back to default</comment>
   </data>
   <data name="AdvancedPaste_ProviderOptions.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Anbieteroptionen</value>
     <comment>Tooltip for the button that opens a provider's options menu</comment>
   </data>
-  <data name="AdvancedPaste_ProviderOptions.AutomationProperties.Name" xml:space="preserve">
+  <data name="AdvancedPaste_ProviderOptions.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Anbieteroptionen</value>
     <comment>Accessible name for the button that opens a provider's options menu</comment>
   </data>
@@ -2270,7 +2284,7 @@ Mit 💗 von Microsoft und der PowerToys-Community erstellt.</value>
     <value>Wenn diese Option aktiviert ist, wird eine Vorschau mit einer Erläuterung angezeigt, was behoben wurde und warum.</value>
     <comment>Description for the coaching mode settings section</comment>
   </data>
-  <data name="AdvancedPaste_CoachingToggle.AutomationProperties.Name" xml:space="preserve">
+  <data name="AdvancedPaste_CoachingToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Coaching-Modus aktivieren</value>
     <comment>Accessible name for the coaching mode toggle</comment>
   </data>
@@ -2314,6 +2328,17 @@ Mit 💗 von Microsoft und der PowerToys-Community erstellt.</value>
   </data>
   <data name="PasteAsPngFile.Header" xml:space="preserve">
     <value>Als PNG-Datei einfügen</value>
+  </data>
+  <data name="PasteAsJpgFile.Header" xml:space="preserve">
+    <value>Als JPG-Datei einfügen</value>
+  </data>
+  <data name="PasteAsJpgQuality.Header" xml:space="preserve">
+    <value>JPEG-Qualitätsstufe</value>
+    <comment>JPEG is the image compression format, used when pasting the clipboard image as a .jpg file</comment>
+  </data>
+  <data name="PasteAsJpgQuality.Description" xml:space="preserve">
+    <value>Höhere Werte ergeben eine bessere Bildqualität, aber größere Dateien</value>
+    <comment>Describes the JPEG quality level slider</comment>
   </data>
   <data name="PasteAsHtmlFile.Header" xml:space="preserve">
     <value>Als HTML-Datei einfügen</value>
@@ -2380,7 +2405,7 @@ Sehen Sie sich um und entdecken Sie, wie einige der PowerToys-Tools funktioniere
   <data name="Oobe_Overview_DescriptionLinkText.Text" xml:space="preserve">
     <value>Dokumentation</value>
   </data>
-  <data name="Oobe_Overview_ConfigurePowerToysButton.AutomationProperties.Name" xml:space="preserve">
+  <data name="Oobe_Overview_ConfigurePowerToysButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>PowerToys konfigurieren</value>
   </data>
   <data name="Oobe_Overview_ConfigurePowerToysButton_Text.Text" xml:space="preserve">
@@ -2599,6 +2624,12 @@ Klicken Sie von dort aus einfach auf eine der unterstützten Dateien im Explorer
   </data>
   <data name="Awake_DisplaySettingsCard.Description" xml:space="preserve">
     <value>Diese Einstellung ist nur verfügbar, wenn der PC aktiv bleibt</value>
+  </data>
+  <data name="Awake_AllowDisplayOffWhileLockedSettingsCard.Header" xml:space="preserve">
+    <value>Ausschalten des Bildschirms bei gesperrtem Gerät zulassen</value>
+  </data>
+  <data name="Awake_AllowDisplayOffWhileLockedSettingsCard.Description" xml:space="preserve">
+    <value>Wenn diese Option deaktiviert ist, bleibt „Bildschirm eingeschaltet lassen“ auch bei gesperrtem Windows wirksam. Auf Systemen mit modernem Standby kann Windows den Bildschirm trotzdem ausschalten.</value>
   </data>
   <data name="Awake_ExpirationSettingsExpander.Description" xml:space="preserve">
     <value>Benutzerdefinierten Aktivierungszustand bis zu einem bestimmten Datum und einer bestimmten Uhrzeit beibehalten</value>
@@ -2874,7 +2905,7 @@ Klicken Sie von dort aus einfach auf eine der unterstützten Dateien im Explorer
   <data name="MouseUtils_AutoHideCursor_IdleDelay.Description" xml:space="preserve">
     <value>Wählen Sie eine Verzögerung zwischen 1 und 60 Sekunden aus.</value>
   </data>
-  <data name="MouseUtils_AutoHideCursor_IdleDelayInput.AutomationProperties.Name" xml:space="preserve">
+  <data name="MouseUtils_AutoHideCursor_IdleDelayInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Leerlaufverzögerung in Sekunden</value>
   </data>
   <data name="MouseUtils_Enable_CursorWrap.Header" xml:space="preserve">
@@ -2949,6 +2980,10 @@ Klicken Sie von dort aus einfach auf eine der unterstützten Dateien im Explorer
   </data>
   <data name="MouseUtils_CursorWrap_DisableOnSingleMonitor.Content" xml:space="preserve">
     <value>Deaktivieren des Umschließens bei Verwendung eines einzelnen Monitors</value>
+  </data>
+  <data name="MouseUtils_CursorWrap_DisableInGameMode.Content" xml:space="preserve">
+    <value>Nicht aktivieren, wenn der Spielemodus eingeschaltet ist</value>
+    <comment>"Game mode" is the Windows feature to prevent notification when playing a game.</comment>
   </data>
   <data name="MouseUtils_CursorWrap_WrapMode.Header" xml:space="preserve">
     <value>Umbruchmodus</value>
@@ -3788,6 +3823,28 @@ Aktivieren Sie dies, indem Sie die Taste für das Zeichen gedrückt halten, dem 
   </data>
   <data name="AdvancedPaste_EnableAISettingsCardDescription.Text" xml:space="preserve">
     <value>Transformieren Sie Ihre Zwischenablageinhalte mit der Leistungsfähigkeit von KI. Ein Cloud- oder lokaler Endpunkt ist erforderlich.</value>
+  </data>
+  <data name="AdvancedPaste_AIComplianceNotice.Text" xml:space="preserve">
+    <value>Die Wahl des Agents und des Modells liegt ganz bei Ihnen. Sie sind dafür verantwortlich, zu prüfen, ob Ihre Wahl für die Verwendung in Ihrer Region geeignet ist.</value>
+  </data>
+  <data name="AdvancedPaste_AIComplianceLearnMore.Text" xml:space="preserve">
+    <value>Weitere Informationen.</value>
+  </data>
+  <data name="AdvancedPaste_AIComplianceDialog.Title" xml:space="preserve">
+    <value>KI-Agents und -Modelle</value>
+  </data>
+  <data name="AdvancedPaste_AIComplianceDialog.CloseButtonText" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="AdvancedPaste_AIComplianceModelNotice" xml:space="preserve">
+    <value>Welche von Ihnen gehosteten KI-Agents und -Modelle Sie verbinden, entscheiden Sie selbst. Wenn Sie einen Agent oder ein Modell eines Drittanbieters wählen, wird dieser bzw. dieses möglicherweise nicht von Microsoft bereitgestellt, gehostet, betrieben oder überwacht. Wenn Sie {0} verwenden, um mit einem von Ihnen gehosteten Agent oder Modell zu interagieren, geschieht dies auf eigenes Risiko.</value>
+    <comment>{0} is the localized product name from AdvancedPaste.ModuleTitle.</comment>
+  </data>
+  <data name="AdvancedPaste_AIComplianceModelResponsibilities.Text" xml:space="preserve">
+    <value>Wenn Sie ein Drittanbietermodell wählen, werden dessen Antworten von Microsoft weder gefiltert noch moderiert oder überprüft. Sie sind dafür verantwortlich, eigene Lösungen für Herkunftsnachweise von Inhalten und Maßnahmen für verantwortungsvolle KI umzusetzen, etwa Systemprompts, Inhaltsfilter oder andere Sicherheitssysteme, und Ausgaben vor der Verwendung zu überprüfen oder sicherzustellen, dass das gewählte Modell diese Lösungen für Sie umsetzt.</value>
+  </data>
+  <data name="AdvancedPaste_AIComplianceRegionalResponsibilities.Text" xml:space="preserve">
+    <value>Sie sind außerdem dafür verantwortlich, dass Ihre Nutzung den geltenden KI-Vorschriften, Anforderungen an die Datenverarbeitung und Verpflichtungen zur Datenresidenz entspricht.</value>
   </data>
   <data name="AdvancedPaste_EnableAISettingsCardDescriptionLearnMore.Content" xml:space="preserve">
     <value>Weitere Informationen</value>
@@ -5059,6 +5116,10 @@ Aktivieren Sie dies, indem Sie die Taste für das Zeichen gedrückt halten, dem 
     <value>Die integrierte Kontextmenüeinstellung "Neu" konnte nicht aktualisiert werden.</value>
     <comment>User-facing error shown when New+ fails to update the built-in New registry setting</comment>
   </data>
+  <data name="NewPlus_Dialog_Close" xml:space="preserve">
+    <value>Schließen</value>
+    <comment>Close button label for New+ dialogs</comment>
+  </data>
   <data name="NewPlus_behavior.Header" xml:space="preserve">
     <value>Verhalten</value>
     <comment>New+ behavior related settings label</comment>
@@ -5256,6 +5317,15 @@ Drücken Sie **{0}**, um DemoType zurückzusetzen und von Anfang an zu beginnen.
   </data>
   <data name="ZoomIt_DemoType_File_BrowseButton.Content" xml:space="preserve">
     <value>Durchsuchen</value>
+  </data>
+  <data name="ZoomIt_DemoType_File_ClearButton.Content" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="ZoomIt_DemoType_File_ClearButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>DemoType-Eingabedatei entfernen</value>
+  </data>
+  <data name="ZoomIt_DemoType_File_EmptyDescription" xml:space="preserve">
+    <value>Keine Eingabedatei ausgewählt</value>
   </data>
   <data name="ZoomIt_DemoType_File_Picker_Dialog_Title" xml:space="preserve">
     <value>DemoType-Datei angeben...</value>
@@ -5781,7 +5851,7 @@ Die Schriftart des Pausentimers entspricht der Textschriftart.</value>
   <data name="UpdateAvailableInfoBar.Title" xml:space="preserve">
     <value>Update verfügbar</value>
   </data>
-  <data name="GeneralVersion.Text" xml:space="preserve">
+	<data name="GeneralVersion.Text" xml:space="preserve">
     <value>Version</value>
   </data>
   <data name="LearnWhatsNew.Text" xml:space="preserve">
@@ -5918,7 +5988,16 @@ Die Schriftart des Pausentimers entspricht der Textschriftart.</value>
     <value>Aktivieren des PowerDisplay-Moduls für die Verwendung des automatischen Monitorprofilwechsels</value>
   </data>
   <data name="LightSwitch_PowerDisplayDisabledWarningBar.Message" xml:space="preserve">
-    <value></value>
+    <value />
+  </data>
+  <data name="PowerDisplay_Monitor_Diagnostics.Header" xml:space="preserve">
+    <value>Monitordiagnose</value>
+  </data>
+  <data name="PowerDisplay_Monitor_Diagnostics.Description" xml:space="preserve">
+    <value>Kopiert Monitordetails, erkannte Funktionen und VCP-Codes zur Problembehandlung in die Zwischenablage.</value>
+  </data>
+  <data name="PowerDisplay_Monitor_Diagnostics_CopyText.Text" xml:space="preserve">
+    <value>Diagnose kopieren</value>
   </data>
   <data name="LightSwitch_ApplyMonitorSettingsExpander.Header" xml:space="preserve">
     <value>Anwenden von Monitoreinstellungen auf</value>
@@ -6261,6 +6340,9 @@ Die Schriftart des Pausentimers entspricht der Textschriftart.</value>
   <data name="PowerDisplay_Monitor_EnableRotation.Content" xml:space="preserve">
     <value>Drehungssteuerelement anzeigen</value>
   </data>
+  <data name="PowerDisplay_Monitor_EnableRefreshRate.Content" xml:space="preserve">
+    <value>Steuerung der Bildwiederholfrequenz anzeigen</value>
+  </data>
   <data name="PowerDisplay_Monitor_EnableColorTemperature.Content" xml:space="preserve">
     <value>Farbtemperaturschalter anzeigen</value>
   </data>
@@ -6425,6 +6507,9 @@ Die Schriftart des Pausentimers entspricht der Textschriftart.</value>
   <data name="PowerDisplay_AddProfileButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Aktuelle Einstellungen als neues Profil speichern</value>
   </data>
+  <data name="PowerDisplay_AddProfileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Profil hinzufügen</value>
+  </data>
   <data name="PowerDisplay_Monitor_CapabilitiesWarning.Title" xml:space="preserve">
     <value>Überwachungsfunktionen nicht verfügbar</value>
   </data>
@@ -6481,11 +6566,20 @@ Die Schriftart des Pausentimers entspricht der Textschriftart.</value>
   <data name="PowerDisplay_AddCustomMappingButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Benutzerdefinierte Zuordnung hinzufügen</value>
   </data>
+  <data name="PowerDisplay_AddCustomMappingButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Zuordnung hinzufügen</value>
+  </data>
   <data name="PowerDisplay_EditCustomMapping_Button.ToolTipService.ToolTip" xml:space="preserve">
     <value>Bearbeiten</value>
   </data>
   <data name="PowerDisplay_DeleteCustomMapping_Button.ToolTipService.ToolTip" xml:space="preserve">
     <value>Löschen</value>
+  </data>
+  <data name="PowerDisplay_EditCustomMapping_Button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Benutzerdefinierte Zuordnung bearbeiten</value>
+  </data>
+  <data name="PowerDisplay_DeleteCustomMapping_Button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Benutzerdefinierte Zuordnung löschen</value>
   </data>
   <data name="PowerDisplay_AddCustomMapping_Text.Text" xml:space="preserve">
     <value>Zuordnung hinzufügen</value>

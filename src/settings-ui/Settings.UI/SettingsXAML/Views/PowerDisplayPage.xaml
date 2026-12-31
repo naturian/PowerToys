@@ -67,7 +67,6 @@
                                 <ToggleSwitch IsOn="{x:Bind ViewModel.IsEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                             </tkcontrols:SettingsCard>
                         </controls:GPOInfoControl>
-
                         <controls:SettingsGroup x:Uid="PowerDisplayGroupHeader" IsEnabled="{x:Bind ViewModel.IsEnabled, Mode=OneWay}">
                             <tkcontrols:SettingsExpander
                                 x:Uid="PowerDisplayFlyoutHeader"
@@ -265,7 +264,10 @@
                                 </tkcontrols:SettingsExpander.Items>
 
                                 <!--  Add profile button  -->
-                                <Button x:Uid="PowerDisplay_AddProfileButton" Click="AddProfileButton_Click">
+                                <Button
+                                    x:Uid="PowerDisplay_AddProfileButton"
+                                    Click="AddProfileButton_Click"
+                                    IsEnabled="{x:Bind ViewModel.CanAddProfile, Mode=OneWay}">
                                     <StackPanel Orientation="Horizontal" Spacing="{StaticResource PowerDisplayInlineIconSpacing}">
                                         <FontIcon FontSize="{StaticResource PowerDisplayPrimaryGlyphFontSize}" Glyph="&#xE710;" />
                                         <TextBlock x:Uid="PowerDisplay_AddProfile_Text" />
@@ -335,6 +337,9 @@
                                                 <tkcontrols:SettingsCard ContentAlignment="Left">
                                                     <CheckBox x:Uid="PowerDisplay_Monitor_EnableRotation" IsChecked="{x:Bind EnableRotation, Mode=TwoWay}" />
                                                 </tkcontrols:SettingsCard>
+                                                <tkcontrols:SettingsCard ContentAlignment="Left" IsEnabled="{x:Bind SupportsRefreshRate, Mode=OneWay}">
+                                                    <CheckBox x:Uid="PowerDisplay_Monitor_EnableRefreshRate" IsChecked="{x:Bind EnableRefreshRate, Mode=TwoWay}" />
+                                                </tkcontrols:SettingsCard>
                                                 <tkcontrols:SettingsCard ContentAlignment="Left" IsEnabled="{x:Bind SupportsColorTemperature, Mode=OneWay}">
                                                     <CheckBox
                                                         x:Uid="PowerDisplay_Monitor_EnableColorTemperature"
@@ -351,6 +356,17 @@
                                                 </tkcontrols:SettingsCard>
                                                 <tkcontrols:SettingsCard ContentAlignment="Left">
                                                     <CheckBox x:Uid="PowerDisplay_Monitor_HideMonitor" IsChecked="{x:Bind IsHidden, Mode=TwoWay}" />
+                                                </tkcontrols:SettingsCard>
+                                                <tkcontrols:SettingsCard x:Uid="PowerDisplay_Monitor_Diagnostics">
+                                                    <Button
+                                                        x:Uid="PowerDisplay_Monitor_Diagnostics_CopyButton"
+                                                        Click="CopyMonitorDiagnostics_Click"
+                                                        Tag="{x:Bind}">
+                                                        <StackPanel Orientation="Horizontal" Spacing="{StaticResource PowerDisplayInlineIconSpacing}">
+                                                            <FontIcon FontSize="{StaticResource PowerDisplayPrimaryGlyphFontSize}" Glyph="&#xE8C8;" />
+                                                            <TextBlock x:Uid="PowerDisplay_Monitor_Diagnostics_CopyText" />
+                                                        </StackPanel>
+                                                    </Button>
                                                 </tkcontrols:SettingsCard>
 
                                                 <!--  VCP Capabilities  -->

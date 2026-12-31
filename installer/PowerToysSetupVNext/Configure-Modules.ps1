@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
 Konfiguriert den minimierten Installer aus selected-modules.txt: stempelt die GENERATED-Marker
-in main.cpp (Runner), DashboardViewModel.cs (Settings), Product.wxs und dem WiX-Projekt.
+in minimal_modules.h (Runner), DashboardViewModel.cs (Settings), Product.wxs und dem WiX-Projekt.
 
 .DESCRIPTION
 Einzige Wahrheitsquelle ist selected-modules.txt + Modules-Database.ps1. Nach dem Ausfuehren
@@ -50,13 +50,9 @@ foreach ($k in $selected) {
     if ($m.NeedsMonaco) { $needMonaco = $true }
 }
 if ($needMonaco) {
-    # Monaco-Assets liegen in FileExplorerPreview.wxs + MonacoSRC.wxs
-    foreach ($g in @('MonacoSRCHeatGenerated', 'FileExplorerPreviewComponentGroup')) {
-        if ($wixGroups -notcontains $g) { $wixGroups.Insert(0, $g) }
-    }
-    foreach ($source in @('MonacoSRC.wxs', 'FileExplorerPreview.wxs')) {
-        if ($wixSources -notcontains $source) { $wixSources.Insert(0, $source) }
-    }
+    # FileExplorerPreview.wxs contains the bundled Monaco assets.
+    if ($wixGroups -notcontains 'FileExplorerPreviewComponentGroup') { $wixGroups.Insert(0, 'FileExplorerPreviewComponentGroup') }
+    if ($wixSources -notcontains 'FileExplorerPreview.wxs') { $wixSources.Insert(0, 'FileExplorerPreview.wxs') }
 }
 
 # --- Marker-Ersetzung ---
@@ -84,9 +80,9 @@ function Set-GeneratedRegion([string]$Path, [string]$Indent, [string[]]$Lines) {
     Write-Host "  [OK] $([IO.Path]::GetFileName($Path)) aktualisiert."
 }
 
-# 1) Runner (main.cpp)
+# 1) Runner (minimal_modules.h). main.cpp uses it to filter the upstream module catalog.
 $runnerLines = $runnerDlls | ForEach-Object { "L`"$_`"," }
-Set-GeneratedRegion (Join-Path $RepoRoot 'src\runner\main.cpp') '            ' $runnerLines
+Set-GeneratedRegion (Join-Path $RepoRoot 'src\runner\minimal_modules.h') '    ' $runnerLines
 
 # 2) Dashboard (DashboardViewModel.cs)
 $dashLines = @($moduleTypes | Sort-Object | ForEach-Object { "ModuleType.$_," }) + ''

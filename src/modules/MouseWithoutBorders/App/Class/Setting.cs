@@ -50,7 +50,10 @@ namespace MouseWithoutBorders.Class
         private readonly Lock _loadingSettingsLock = new Lock();
         private readonly Lock _pairingKeyLock = new Lock();
         private readonly IFileSystemWatcher _watcher;
+        private readonly TaskScheduler _saveScheduler = TaskScheduler.Default;
         private readonly IPairingKeyCodec _pairingKeyCodec;
+        private long _saveSequence;
+        private long _lastWrittenSequence;
 
         private MouseWithoutBordersProperties _properties;
         private MouseWithoutBordersSettings _settings;
@@ -140,7 +143,6 @@ namespace MouseWithoutBorders.Class
                 // not when adopting the loaded properties above.
                 if (!Enumerable.SequenceEqual(last_properties.MachineMatrixString, _settings.Properties.MachineMatrixString))
                 {
-                    _properties.MachineMatrixString = _settings.Properties.MachineMatrixString;
                     invalidateMachineMatrix(); // Forces read next time it's needed.
                     shouldSendMachineMatrix = true;
                 }
@@ -171,13 +173,29 @@ namespace MouseWithoutBorders.Class
         {
             if (!Common.RunOnLogonDesktop)
             {
-                SaveSettingsToJson((MouseWithoutBordersProperties)_properties.Clone());
+                SaveSettingsToJson();
             }
         }
 
-        private void SaveSettingsToJson(MouseWithoutBordersProperties properties_to_save)
+        private void SaveSettingsToJson()
         {
-            _settings.Properties = properties_to_save;
+            string serializedSettings;
+            long sequence;
+            lock (_loadingSettingsLock)
+            {
+                var currentSettings = _settings;
+                var settingsToSave = new MouseWithoutBordersSettings
+                {
+                    Name = currentSettings.Name,
+                    Version = currentSettings.Version,
+                    Properties = (MouseWithoutBordersProperties)_properties.Clone(),
+                };
+
+                // Capture immutable JSON before a reload or later mutation can replace the queued snapshot.
+                serializedSettings = settingsToSave.ToSnapshotJson();
+                sequence = ++_saveSequence;
+            }
+
             _ = Task.Factory.StartNew(
                 () =>
             {
@@ -189,7 +207,14 @@ namespace MouseWithoutBorders.Class
                     {
                         lock (_loadingSettingsLock)
                         {
-                            _settings.Save(_settingsUtils);
+                            // A newer snapshot may have finished while this task was queued or retrying.
+                            if (sequence < _lastWrittenSequence)
+                            {
+                                return;
+                            }
+
+                            _settingsUtils.SaveSettings(serializedSettings, MouseWithoutBordersSettings.ModuleName);
+                            _lastWrittenSequence = sequence;
                         }
 
                         saved = true;
@@ -211,7 +236,7 @@ namespace MouseWithoutBorders.Class
             },
                 System.Threading.CancellationToken.None,
                 TaskCreationOptions.None,
-                TaskScheduler.Default);
+                _saveScheduler);
         }
 
         internal Settings(IPairingKeyCodec pairingKeyCodec)
@@ -236,13 +261,14 @@ namespace MouseWithoutBorders.Class
         }
 
         // Initialize the same settings state without starting a file watcher or network work.
-        internal Settings(SettingsUtils settingsUtils, MouseWithoutBordersSettings settings, IPairingKeyCodec pairingKeyCodec)
+        internal Settings(SettingsUtils settingsUtils, MouseWithoutBordersSettings settings, IPairingKeyCodec pairingKeyCodec, TaskScheduler saveScheduler = null)
         {
             ArgumentNullException.ThrowIfNull(pairingKeyCodec);
             _pairingKeyCodec = pairingKeyCodec;
             _settingsUtils = settingsUtils;
             _settings = settings;
             _properties = settings.Properties;
+            _saveScheduler = saveScheduler ?? TaskScheduler.Default;
         }
 
         internal string Username { get; set; }
@@ -259,15 +285,20 @@ namespace MouseWithoutBorders.Class
                 }
             }
 
-            set
+            set => SetMachineMatrix(value.Split(","));
+        }
+
+        internal void SetMachineMatrix(IEnumerable<string> machineNames)
+        {
+            lock (_loadingSettingsLock)
             {
-                lock (_loadingSettingsLock)
+                // Capture one properties instance and replace its list in one assignment.
+                // Reload adoption is intentionally not under this lock: MachineStuff takes
+                // McMatrixLock before this lock, so reversing that order could deadlock.
+                _properties.ReplaceMachineMatrixString(machineNames);
+                if (!PauseInstantSaving)
                 {
-                    _properties.MachineMatrixString = new List<string>(value.Split(","));
-                    if (!PauseInstantSaving)
-                    {
-                        SaveSettings();
-                    }
+                    SaveSettings();
                 }
             }
         }
@@ -1250,6 +1281,17 @@ namespace MouseWithoutBorders.Class
                 lock (_loadingSettingsLock)
                 {
                     _properties.ShowOriginalUI = value;
+                }
+            }
+        }
+
+        internal bool AllowNonConsoleSessions
+        {
+            get
+            {
+                lock (_loadingSettingsLock)
+                {
+                    return _properties.AllowNonConsoleSessions.Value;
                 }
             }
         }

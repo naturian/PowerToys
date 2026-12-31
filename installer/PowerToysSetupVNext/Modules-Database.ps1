@@ -27,7 +27,7 @@ $ModuleDatabase = [ordered]@{
     'WindowHopper'        = @{ ModuleTypes=@('AltWindowCycle');   RunnerDlls=@('PowerToys.AltWindowCycle.dll'); FilterPatterns=@('PowerToys.AltWindowCycle*'); WixGroups=@(); NeedsMonaco=$false; Buildable=$true; Note='Window Hopper; interner Modulname AltWindowCycle.' }
 
     # ---- Mit eigener WiX-Gruppe ----
-    'Workspaces'          = @{ ModuleTypes=@('Workspaces');       RunnerDlls=@('PowerToys.WorkspacesModuleInterface.dll'); FilterPatterns=@('PowerToys.Workspaces*'); WixGroups=@('WorkspacesComponentGroup'); NeedsMonaco=$false; Buildable=$true }
+    'Workspaces'          = @{ ModuleTypes=@('Workspaces');       RunnerDlls=@('PowerToys.WorkspacesModuleInterface.dll'); FilterPatterns=@('PowerToys.Workspaces*'); WixGroups=@('WorkspacesComponentGroup'); NeedsMonaco=$false; Buildable=$true; Note='Editor, Launcher-UI und Assets liegen seit 0.103 unter WinUI3Apps/; Modul-Interface, Launcher, Arranger, SnapshotTool und CLI bleiben im Root.' }
     'ImageResizer'        = @{ ModuleTypes=@('ImageResizer');     RunnerDlls=@('WinUI3Apps/PowerToys.ImageResizerExt.dll'); FilterPatterns=@('PowerToys.ImageResizer*'); WixGroups=@('ImageResizerComponentGroup'); NeedsMonaco=$false; Buildable=$true }
     'FileLocksmith'       = @{ ModuleTypes=@('FileLocksmith');    RunnerDlls=@('WinUI3Apps/PowerToys.FileLocksmithExt.dll'); FilterPatterns=@('PowerToys.FileLocksmith*','FileLocksmithCLI*'); WixGroups=@('FileLocksmithComponentGroup'); NeedsMonaco=$false; Buildable=$true }
     'PowerRename'         = @{ ModuleTypes=@('PowerRename');      RunnerDlls=@('WinUI3Apps/PowerToys.PowerRenameExt.dll'); FilterPatterns=@('PowerToys.PowerRename*'); WixGroups=@('PowerRenameComponentGroup'); NeedsMonaco=$false; Buildable=$true }
@@ -114,12 +114,15 @@ $FilterAlwaysDenyPatterns = @(
     'boost_regex-vc143*.dll',
     'boost_regex-vc143*.pdb',
     'PowerToys.ColorPickerUI.resources.dll',
-    'PowerToys.PowerOCR.resources.dll'
+    'PowerToys.PowerOCR.resources.dll',
+    'PowerToys.WorkspacesEditor.resources.dll'
 )
 
-# ColorPicker und Textextraktor sind nach WinUI 3 migriert. Nur ihre alten
+# ColorPicker, Textextraktor und Workspaces sind nach WinUI 3 migriert. Nur ihre alten
 # Root-Artefakte entfernen; die neuen WinUI3Apps-Dateien und Modul-Interfaces bleiben.
 $FilterLegacyRootPatterns = @(
     'PowerToys.ColorPickerUI.*',
-    'PowerToys.PowerOCR.*'
+    'PowerToys.PowerOCR.*',
+    'PowerToys.WorkspacesEditor.*',
+    'PowerToys.WorkspacesLauncherUI.*'
 )

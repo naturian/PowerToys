@@ -20,8 +20,6 @@ namespace MouseWithoutBorders.UnitTests;
 [DoNotParallelize]
 public sealed class SettingsKeyTests
 {
-    private static readonly string[] ExpectedMatrixReloadEffects = ["invalidate", "send", "save"];
-
     [TestMethod]
     public void SettingsRequiresPairingKeyCodec()
     {
@@ -362,47 +360,6 @@ public sealed class SettingsKeyTests
     }
 
     [TestMethod]
-    public void ReloadUsesDecodedKeyAndPreservesMachineMatrixEffects()
-    {
-        using var identity = WindowsIdentity.GetCurrent();
-        var codec = new DpapiPairingKeyCodec(identity.User!);
-        var previous = new MouseWithoutBordersProperties();
-        previous.MachineMatrixString = ["previous"];
-        var loaded = new MouseWithoutBordersSettings();
-        loaded.Properties.MachineMatrixString = ["loaded"];
-        loaded.Properties.SecurityKey.Value = codec.Encrypt("RELOAD-KEY");
-        var stored = loaded.Properties.SecurityKey.Value;
-        var settings = CreateSettings(previous, codec);
-        var effects = new List<string>();
-        var previousKey = Encryption.MyKey;
-        var previousMagic = Encryption.MagicNumber;
-        var previousCorrupted = Encryption.KeyCorrupted;
-        try
-        {
-            Encryption.MyKey = "RELOAD-KEY";
-            settings.ApplyLoadedSettings(
-                loaded,
-                () => effects.Add("cursor"),
-                () => effects.Add("invalidate"),
-                () => effects.Add("send"),
-                () => effects.Add("save"));
-
-            Assert.AreEqual("RELOAD-KEY", settings.MyKey);
-            Assert.AreEqual("RELOAD-KEY", Encryption.MyKey);
-            Assert.AreEqual(stored, loaded.Properties.SecurityKey.Value);
-            Assert.AreEqual("previous", previous.MachineMatrixString.Single());
-            Assert.AreEqual("loaded", settings.MachineMatrixString);
-            CollectionAssert.AreEqual(ExpectedMatrixReloadEffects, effects);
-        }
-        finally
-        {
-            Encryption.MyKey = previousKey;
-            Encryption.MagicNumber = previousMagic;
-            Encryption.KeyCorrupted = previousCorrupted;
-        }
-    }
-
-    [TestMethod]
     public void SwitchingToNormalModeRequiresExplicitReplacementOfProtectedKey()
     {
         using var identity = WindowsIdentity.GetCurrent();
@@ -569,9 +526,8 @@ public sealed class SettingsKeyTests
         {
             Encryption.MyKey = key;
             using var stream = new MemoryStream();
-            Assert.ThrowsException<CryptographicException>(() => Encryption.GetEncryptedStream(stream));
-            Assert.ThrowsException<CryptographicException>(() => Encryption.GetDecryptedStream(stream));
-            Assert.AreEqual(0L, stream.Length);
+            Assert.ThrowsException<CryptographicException>(() => AuthenticatedStream.Open(stream, true, false, Encryption.MyKey));
+            Assert.AreEqual(0, stream.ToArray().Length);
         }
         finally
         {

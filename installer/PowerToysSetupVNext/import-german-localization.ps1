@@ -156,6 +156,14 @@ $fallbackGerman = @{
     'PowerToys.Peek.UI|Sqlite_Blob_Value' = '[BLOB, {0} Byte]'
 }
 
+# Fallbacks for strings that the official build does not translate. The file is UTF-8 because
+# Windows PowerShell 5.1 decodes BOM-less script literals with the ANSI code page.
+$fallbackDocument = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'german-fallback.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json
+foreach ($entry in $fallbackDocument.PSObject.Properties)
+{
+    $fallbackGerman[$entry.Name] = [string]$entry.Value
+}
+
 $reswSets = @(
     @{ Map = 'PowerToys.Settings'; Pri = 'PowerToys.Settings.pri'; Source = 'src\settings-ui\Settings.UI\Strings\en-us\Resources.resw'; Destination = 'src\settings-ui\Settings.UI\Strings\de-DE\Resources.resw' },
     @{ Map = 'PowerToys.Settings.UI.Controls'; Pri = 'PowerToys.Settings.UI.Controls.pri'; Source = 'src\settings-ui\Settings.UI.Controls\Strings\en-us\Resources.resw'; Destination = 'src\settings-ui\Settings.UI.Controls\Strings\de-DE\Resources.resw' },
@@ -168,14 +176,15 @@ $reswSets = @(
     @{ Map = 'PowerToys.PowerDisplay'; Pri = 'PowerToys.PowerDisplay.pri'; Source = 'src\modules\powerdisplay\PowerDisplay\Strings\en-us\Resources.resw'; Destination = 'src\modules\powerdisplay\PowerDisplay\Strings\de-DE\Resources.resw' },
     @{ Map = 'PowerToys.PowerOCR'; Pri = 'PowerToys.PowerOCR.pri'; Source = 'src\modules\PowerOCR\PowerOCR\Strings\en-us\Resources.resw'; Destination = 'src\modules\PowerOCR\PowerOCR\Strings\de-DE\Resources.resw' },
     @{ Map = 'PowerToys.PowerRename'; Pri = 'PowerToys.PowerRename.pri'; Source = 'src\modules\powerrename\PowerRenameUILib\Strings\en-us\Resources.resw'; Destination = 'src\modules\powerrename\PowerRenameUILib\Strings\de-DE\Resources.resw' },
-    @{ Map = 'PowerToys.ShortcutGuide'; Pri = 'PowerToys.ShortcutGuide.pri'; Source = 'src\modules\ShortcutGuide\ShortcutGuide.Ui\Strings\en-us\Resources.resw'; Destination = 'src\modules\ShortcutGuide\ShortcutGuide.Ui\Strings\de-DE\Resources.resw' }
+    @{ Map = 'PowerToys.ShortcutGuide'; Pri = 'PowerToys.ShortcutGuide.pri'; Source = 'src\modules\ShortcutGuide\ShortcutGuide.Ui\Strings\en-us\Resources.resw'; Destination = 'src\modules\ShortcutGuide\ShortcutGuide.Ui\Strings\de-DE\Resources.resw' },
+    @{ Map = 'PowerToys.WorkspacesEditor'; Pri = 'PowerToys.WorkspacesEditor.pri'; Source = 'src\modules\Workspaces\WorkspacesEditor.WinUI\Strings\en-us\Resources.resw'; Destination = 'src\modules\Workspaces\WorkspacesEditor.WinUI\Strings\de-DE\Resources.resw' },
+    @{ Map = 'PowerToys.WorkspacesLauncherUI'; Pri = 'PowerToys.WorkspacesLauncherUI.pri'; Source = 'src\modules\Workspaces\WorkspacesLauncherUI.WinUI\Strings\en-us\Resources.resw'; Destination = 'src\modules\Workspaces\WorkspacesLauncherUI.WinUI\Strings\de-DE\Resources.resw' }
 )
 
 $resxSets = @(
     @{ Satellite = 'PowerToys.FancyZonesEditor.resources.dll'; Source = 'src\modules\FancyZones\editor\FancyZonesEditor\Properties\Resources.resx'; Destination = 'src\modules\FancyZones\editor\FancyZonesEditor\Properties\Resources.de-DE.resx' },
     @{ Satellite = 'PowerToys.LightSwitch.Cli.resources.dll'; Source = 'src\modules\LightSwitch\LightSwitch.Cli\Properties\Resources.resx'; Destination = 'src\modules\LightSwitch\LightSwitch.Cli\Properties\Resources.de-DE.resx' },
-    @{ Satellite = 'PowerToys.WorkspacesEditor.resources.dll'; Source = 'src\modules\Workspaces\WorkspacesEditor\Properties\Resources.resx'; Destination = 'src\modules\Workspaces\WorkspacesEditor\Properties\Resources.de-DE.resx' },
-    @{ Satellite = 'PowerToys.WorkspacesLauncherUI.resources.dll'; Source = 'src\modules\Workspaces\WorkspacesLauncherUI\Properties\Resources.resx'; Destination = 'src\modules\Workspaces\WorkspacesLauncherUI\Properties\Resources.de-DE.resx' }
+    @{ Satellite = 'PowerToys.WorkspacesLauncherUI.resources.dll'; Folder = 'WinUI3Apps\de-DE'; Source = 'src\modules\Workspaces\WorkspacesLauncherUI.WinUI\Properties\Resources.resx'; Destination = 'src\modules\Workspaces\WorkspacesLauncherUI.WinUI\Properties\Resources.de-DE.resx' }
 )
 
 $resolvedMakePri = Resolve-MakePriPath
@@ -260,10 +269,10 @@ try
         Write-Host "[GERMAN] $($set.Map): $(@($localizedDocument.root.data).Count) RESW-Texte importiert."
     }
 
-    $officialGermanDirectory = Join-Path $OfficialRoot 'de-DE'
     foreach ($set in $resxSets)
     {
-        $satellitePath = Join-Path $officialGermanDirectory $set.Satellite
+        $satelliteFolder = if ($set.Folder) { $set.Folder } else { 'de-DE' }
+        $satellitePath = Join-Path (Join-Path $OfficialRoot $satelliteFolder) $set.Satellite
         if (-not (Test-Path -LiteralPath $satellitePath))
         {
             throw "Offizielles Satellitenassembly fehlt: $satellitePath"

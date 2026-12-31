@@ -14,7 +14,7 @@ Fuehrt die komplette lokale Pipeline aus:
   5. WiX-MSI bauen
 
 Voraussetzungen: VS 2026 (empfohlen) oder VS 2022 17.4+ mit C++-Desktop und vcpkg,
-.NET 10 SDK.
+.NET SDK gemaess global.json sowie Node.js 20 oder neuer (Monaco-Editor-Paket).
 WiX ist per NuGet enthalten.
 
 .PARAMETER Platform     x64 (Standard) oder arm64
@@ -41,7 +41,7 @@ $env:NUGET_PACKAGES = Join-Path $repoRoot '.build-cache\nuget'
 $relax = '/p:NuGetAudit=false /p:TreatWarningsAsErrors=false /p:MSBuildTreatWarningsAsErrors=false /p:RunAnalyzersDuringBuild=false /p:WarningLevel=0'
 $buildParallel = '/m:2 /p:CL_MPCount=2'
 
-# --- 0. Modulauswahl anwenden (selected-modules.txt -> main.cpp / DashboardViewModel.cs / Product.wxs) ---
+# --- 0. Modulauswahl anwenden (selected-modules.txt -> minimal_modules.h / DashboardViewModel.cs / Product.wxs) ---
 Write-Host '[0/6] Modulauswahl aus selected-modules.txt anwenden...'
 & "$repoRoot\installer\PowerToysSetupVNext\Configure-Modules.ps1" -RepoRoot $repoRoot
 

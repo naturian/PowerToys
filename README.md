@@ -12,7 +12,13 @@ documentation and release notes use English. Advanced Paste AI features are bloc
   [Downloads](https://github.com/naturian/PowerToys/releases/tag/portable-v0.102.3001.0)
   and [usage and source](https://github.com/naturian/PowerToys/blob/codex/portable-first-modules/tools/portable/README.md).
 
-Both builds are unsigned prereleases. The minimal installer uses the retained tag
+- **Single-module MSI installers 0.102.3002** provide the same ten tools as per-machine
+  packages with automatic tray startup at user sign-in, Start menu entries, and
+  Configuration Manager detection metadata.
+  [Downloads](https://github.com/naturian/PowerToys/releases/tag/standalone-msi-v0.102.3001.0)
+  and [deployment instructions](https://github.com/naturian/PowerToys/blob/codex/portable-first-modules/installer/PowerToysStandalone/README.md).
+
+These builds are unsigned prereleases. The minimal installer uses the retained tag
 `minimal-main-2026-09-02`. The documentation below describes the upstream Microsoft project.
 
 ---
@@ -116,7 +122,7 @@ To see what's new, check out the [release notes](https://github.com/microsoft/Po
 
 ## 🛣️ Roadmap
 
-For [v0.102][github-next-release-work], we're working on modernizing several utilities with WinUI 3, expanding Command Palette with tabs and JavaScript/TypeScript extensions, and adding new productivity improvements across PowerToys.
+For [v0.103][github-next-release-work], we're working on a new Awake flyout, improving Screen Ruler, and continuing to modernize more utilities with WinUI 3.
 
 ## ❤️ PowerToys Community
 
@@ -137,4 +143,4 @@ The application logs basic diagnostic data (telemetry). For more privacy informa
 [oss-CLA]: https://cla.opensource.microsoft.com
 [oss-conduct-code]: CODE_OF_CONDUCT.md
 [community-link]: COMMUNITY.md
-[github-next-release-work]: https://github.com/microsoft/PowerToys/milestone/46
+[github-next-release-work]: https://github.com/microsoft/PowerToys/milestone/47
