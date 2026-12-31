@@ -49,7 +49,7 @@
     <value>Ihr Arbeitsbereich wird gestartet. Warten auf ...</value>
   </data>
   <data name="LaunchStatusList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Liste mit dem Startstatus der Anwendungen</value>
+    <value>Statusliste des Anwendungsstarts</value>
     <comment>Screen reader name for the scrollable list of application launch statuses in the Workspaces launcher.</comment>
   </data>
   <data name="ApplicationsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">

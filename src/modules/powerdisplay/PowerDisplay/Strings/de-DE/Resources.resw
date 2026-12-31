@@ -124,7 +124,7 @@
     <value>Es wurden keine Monitore erkannt</value>
   </data>
   <data name="RefreshTooltip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Angeschlossene Monitore erneut suchen</value>
+    <value>Angeschlossene Monitore neu scannen</value>
   </data>
   <data name="RefreshTooltip.ToolTipService.ToolTip" xml:space="preserve">
     <value>Verbundene Monitore neu scannen</value>
@@ -158,13 +158,13 @@
     <value>Drehung</value>
   </data>
   <data name="RefreshRateTooltip.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Bildwiederholfrequenz</value>
+    <value>Aktualisierungsrate</value>
   </data>
   <data name="RefreshRateLabel.Text" xml:space="preserve">
-    <value>Bildwiederholfrequenz</value>
+    <value>Aktualisierungsrate</value>
   </data>
   <data name="RefreshRateComboBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Bildwiederholfrequenz</value>
+    <value>Aktualisierungsrate</value>
   </data>
   <data name="RotateNormalTooltip.ToolTipService.ToolTip" xml:space="preserve">
     <value>Normal (0°)</value>

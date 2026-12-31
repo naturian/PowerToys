@@ -27,7 +27,7 @@ struct ModuleRegistration
 {
     std::wstring_view key;
     std::wstring_view dllPath;
-    DefaultEnabled defaultEnabled;
+    DefaultEnabled defaultEnabled = DefaultEnabled::No;
     powertoys_gpo::gpo_rule_configured_t (*gpoPolicy)() = nullptr;
 
     bool enabled_by_default() const;

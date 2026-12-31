@@ -8,10 +8,9 @@ Alle nicht ausgewaehlten Module werden NICHT paketiert (nicht installiert).
 .DESCRIPTION
 Fuehrt die komplette lokale Pipeline aus:
   1. NuGet- und vcpkg-Abhaengigkeiten fuer die Solution wiederherstellen
-  2. Solution ohne Tests bauen (vollstaendiger gemeinsamer Build-Output)
-  3. Diagnose-Tools bauen (BugReportTool, StylesReportTool)
-  4. Build-Output filtern (Binaries nicht gewuenschter Module loeschen)
-  5. WiX-MSI bauen
+  2. Solution ohne Tests bauen (gemeinsamer Build-Output inkl. BugReportTool, StylesReportTool)
+  3. Build-Output filtern (Binaries nicht gewuenschter Module loeschen)
+  4. WiX-MSI bauen
 
 Voraussetzungen: VS 2026 (empfohlen) oder VS 2022 17.4+ mit C++-Desktop und vcpkg,
 .NET SDK gemaess global.json sowie Node.js 20 oder neuer (Monaco-Editor-Paket).
@@ -42,16 +41,16 @@ $relax = '/p:NuGetAudit=false /p:TreatWarningsAsErrors=false /p:MSBuildTreatWarn
 $buildParallel = '/m:2 /p:CL_MPCount=2'
 
 # --- 0. Modulauswahl anwenden (selected-modules.txt -> minimal_modules.h / DashboardViewModel.cs / Product.wxs) ---
-Write-Host '[0/6] Modulauswahl aus selected-modules.txt anwenden...'
+Write-Host '[0/5] Modulauswahl aus selected-modules.txt anwenden...'
 & "$repoRoot\installer\PowerToysSetupVNext\Configure-Modules.ps1" -RepoRoot $repoRoot
 
 # --- 1. Deutsche Ressourcen pruefen ---
-Write-Host '[1/6] Deutsche UI-Ressourcen pruefen...'
+Write-Host '[1/5] Deutsche UI-Ressourcen pruefen...'
 & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$repoRoot\tools\build\test-minimal-release.ps1" -RepoRoot $repoRoot
 if ($LASTEXITCODE -ne 0) { throw 'Deutsche UI-Ressourcen sind unvollstaendig.' }
 
 # --- 2. Abhaengigkeiten wiederherstellen ---
-Write-Host '[2/6] NuGet- und vcpkg-Abhaengigkeiten wiederherstellen...'
+Write-Host '[2/5] NuGet- und vcpkg-Abhaengigkeiten wiederherstellen...'
 RestoreThenBuild 'PowerToys.slnx' "/p:RestoreForce=true /p:RestoreNoCache=true $relax" $Platform $Configuration $true
 
 if (-not $SkipSolutionBuild) {
@@ -59,23 +58,17 @@ if (-not $SkipSolutionBuild) {
     # Viele Projekte verwenden $(SolutionDir) fuer den gemeinsamen Ausgabeordner.
     # Ein isolierter Projekt-Build legt Artefakte sonst unter src\...\x64 ab und
     # laesst vom Installer benoetigte Begleitprogramme sowie Assets aus.
-    Write-Host '[3/6] Solution ohne Tests bauen...'
+    Write-Host '[3/5] Solution ohne Tests bauen...'
     RunMSBuild 'PowerToys.slnx' "$buildParallel /p:BuildTests=false $relax" $Platform $Configuration
 
-    # --- 4. Diagnose-Tools ---
-    Write-Host '[4/6] Diagnose-Tools bauen...'
-    foreach ($sln in @('tools\BugReportTool\BugReportTool.sln','tools\StylesReportTool\StylesReportTool.sln')) {
-        RunMSBuild $sln "/t:restore /p:RestorePackagesConfig=true $relax" $Platform $Configuration
-        RunMSBuild $sln "$buildParallel $relax" $Platform $Configuration
-    }
 }
 
-# --- 5. Filter ---
-Write-Host '[5/6] Build-Output filtern (nicht gewuenschte Module entfernen)...'
+# --- 4. Filter ---
+Write-Host '[4/5] Build-Output filtern (nicht gewuenschte Module entfernen)...'
 & "$repoRoot\installer\PowerToysSetupVNext\filter-minimal-modules.ps1" -Platform $Platform -Configuration $Configuration
 
-# --- 6. Installer ---
-Write-Host '[6/6] MSI bauen...'
+# --- 5. Installer ---
+Write-Host '[5/5] MSI bauen...'
 $env:IsPipeline = '1'   # publish.cmd (Vorschau-Handler) ueberspringen
 $installerSource = Join-Path $repoRoot 'installer\PowerToysSetupVNext'
 $wxsFiles = @(Get-ChildItem -LiteralPath $installerSource -Filter '*.wxs' -File)
