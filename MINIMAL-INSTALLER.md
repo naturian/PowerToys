@@ -41,7 +41,8 @@ Advanced Paste blocks Paste with AI, including attempts to enable it through exi
 manually edited settings. The shared Advanced Paste engine blocks all AI providers,
 including local models. The Advanced Paste CLI and PATH shims are excluded from the installer.
 CursorHide and Mouse Button Lock are also excluded. ZoomIt is built without its machine-learning
-features: the code and models for dictation and the webcam background are not in the executable.
+features: the code and models for dictation, the webcam background and microphone noise
+cancellation are not in the executable.
 
 ## Module selection
 

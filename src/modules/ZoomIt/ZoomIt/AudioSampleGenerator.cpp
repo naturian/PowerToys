@@ -212,12 +212,14 @@ winrt::IAsyncAction AudioSampleGenerator::InitializeAsync()
         }
         OutputDebugStringA("Mic input created and active\n");
 
+#if ZOOMIT_ENABLE_AI
         // Initialize noise suppressor for microphone audio if enabled
         if (m_useNoiseCancellation)
         {
             m_noiseSuppressor = std::make_unique<NoiseSuppressor>();
             OutputDebugStringA("Noise cancellation enabled for microphone\n");
         }
+#endif
 
         m_audioGraph.QuantumStarted({ this, &AudioSampleGenerator::OnAudioQuantumStarted });
 
@@ -980,12 +982,14 @@ void AudioSampleGenerator::OnAudioQuantumStarted(winrt::AudioGraph const& sender
                 }
             }
         }
+#if ZOOMIT_ENABLE_AI
         // Apply noise suppression to microphone audio before mixing with loopback
         if (m_noiseSuppressor && m_captureMicrophone && numMicSamples > 0)
         {
             float* micData = reinterpret_cast<float*>(sampleBuffer.data());
             m_noiseSuppressor->Process(micData, numMicSamples, m_graphChannels);
         }
+#endif
 
         DrainLoopbackSamples();
 
