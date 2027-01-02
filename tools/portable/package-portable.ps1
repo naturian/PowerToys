@@ -8,6 +8,7 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+. (Join-Path $repoRoot 'tools\build\AiPayload.ps1')
 $BuildRoot = [IO.Path]::GetFullPath($BuildRoot).TrimEnd('\')
 if ((Get-Content -LiteralPath (Join-Path $BuildRoot 'progress.txt') -Raw).Trim() -ne 'PUBLISH_COMPLETE') { throw 'The portable build is not complete.' }
 $OutputRoot = [IO.Path]::GetFullPath($OutputRoot)
@@ -34,6 +35,8 @@ foreach ($result in $results) {
         if (-not (Test-Path -LiteralPath (Join-Path $source $required) -PathType Leaf)) { throw "Missing portable dependency: $module/$required" }
     }
     if ((Get-FileHash -LiteralPath (Join-Path $source 'PowerToys.Portable.pri')).Hash -ne (Get-FileHash -LiteralPath (Join-Path $source 'PowerToys.Settings.pri')).Hash) { throw "Portable resource alias differs from settings resources: $module" }
+    $aiFiles = @(Get-AiPayload $source)
+    if ($aiFiles.Count) { throw "AI components in $module package: $($aiFiles -join ', ')" }
     $buildManifest = Get-Content -LiteralPath (Join-Path $source 'package-manifest.json') -Raw | ConvertFrom-Json
     $version = [string]$buildManifest.version
     if ($version -notmatch '^\d+\.\d+\.\d+\.\d+$') { throw 'Invalid package version.' }

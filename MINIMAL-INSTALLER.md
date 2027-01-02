@@ -44,6 +44,10 @@ CursorHide and Mouse Button Lock are also excluded. ZoomIt is built without its 
 features: the code and models for dictation, the webcam background and microphone noise
 cancellation are not in the executable.
 
+The same switch, `PowerToysEnableAI` (default `false` in `Directory.Build.props`), keeps the AI
+libraries and models out of the minimal installer and the standalone packages.
+`src/NoAI.targets` holds the exclusions, and the packaging scripts fail if such a file comes back.
+
 ## Module selection
 
 The selection is defined in `installer/PowerToysSetupVNext/selected-modules.txt`.
