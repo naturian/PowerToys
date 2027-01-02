@@ -1323,6 +1323,8 @@ OLECHAR
 ollama
 onebranch
 onnx
+onnxe
+onnxruntime
 OOBEUI
 openas
 opencode

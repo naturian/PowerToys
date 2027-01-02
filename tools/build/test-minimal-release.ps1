@@ -280,7 +280,7 @@ if ($BuildRoot)
 
     foreach ($aiFile in Get-AiPayload $resolvedBuildRoot)
     {
-        Add-Failure "KI-Bestandteil im Paket: $aiFile"
+        Add-Failure "AI component in package: $aiFile"
     }
 
     if ($expectedVersion)
