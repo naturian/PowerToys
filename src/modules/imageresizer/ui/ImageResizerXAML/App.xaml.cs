@@ -204,7 +204,11 @@ namespace ImageResizer
 
             try
             {
+#if POWERTOYS_NO_AI
+                var aiService = await Task.FromResult<IAISuperResolutionService>(null);
+#else
                 var aiService = await WinAiSuperResolutionService.CreateAsync();
+#endif
 
                 if (aiService != null)
                 {

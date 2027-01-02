@@ -18,11 +18,16 @@ public static class AdvancedPasteServiceCollectionExtensions
         services.AddSingleton<IUserSettings>(serviceProvider =>
             new UserSettings(serviceProvider.GetRequiredService<IFileSystem>(), watchSettings));
         services.AddSingleton<IAICredentialsProvider, EnhancedVaultCredentialsProvider>();
-        services.AddSingleton<IPromptModerationService, OpenAI.PromptModerationService>();
         services.AddSingleton<IKernelQueryCacheService, CustomActionKernelQueryCacheService>();
+#if POWERTOYS_NO_AI
+        services.AddSingleton<ICustomActionTransformService, NoAiTransformService>();
+        services.AddSingleton<IKernelService, NoAiTransformService>();
+#else
+        services.AddSingleton<IPromptModerationService, OpenAI.PromptModerationService>();
         services.AddSingleton<IPasteAIProviderFactory, PasteAIProviderFactory>();
         services.AddSingleton<ICustomActionTransformService, CustomActionTransformService>();
         services.AddSingleton<IKernelService, AdvancedAIKernelService>();
+#endif
         services.AddSingleton<IPasteFormatExecutor, PasteFormatExecutor>();
         return services;
     }
