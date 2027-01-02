@@ -966,6 +966,7 @@ void WebcamCapture::CaptureThread()
 
     OutputDebug( L"[WebcamCapture] Capture thread started, reading frames...\n" );
 
+#if ZOOMIT_ENABLE_AI
     // Initialize background processing if enabled.
     if( m_backgroundMode != WebcamBackgroundMode::None )
     {
@@ -1019,6 +1020,7 @@ void WebcamCapture::CaptureThread()
             m_backgroundBlur.reset();
         }
     }
+#endif // ZOOMIT_ENABLE_AI
 
     // Initialize GPU composite pipeline for hardware-accelerated
     // compositing.  Falls back to CPU if GPU is not available.

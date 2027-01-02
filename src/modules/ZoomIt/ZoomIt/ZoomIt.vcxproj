@@ -207,6 +207,7 @@
       </DataExecutionPrevention>
     </Link>
   </ItemDefinitionGroup>
+  <Import Project="..\ZoomItAi.props" />
   <ItemGroup>
     <ClCompile Include="..\ZoomItBreak\BreakTimer.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
@@ -257,9 +258,15 @@
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="ClipboardPayload.cpp" />
-    <ClCompile Include="PasteChaperone.cpp" />
-    <ClCompile Include="DictationBadge.cpp" />
-    <ClCompile Include="DictationSession.cpp" />
+    <ClCompile Include="PasteChaperone.cpp">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="DictationBadge.cpp">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="DictationSession.cpp">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="rnnoise\celt_lpc.c">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
@@ -383,6 +390,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="WhisperRecognizer.cpp">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
@@ -391,6 +399,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Use</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="third_party\whisper\ggml.c">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <TreatWarningAsError>false</TreatWarningAsError>
@@ -399,6 +408,7 @@
       <EnableEnhancedInstructionSet Condition="'$(Platform)'=='x64'">AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
     </ClCompile>
     <ClCompile Include="third_party\whisper\ggml-alloc.c">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <TreatWarningAsError>false</TreatWarningAsError>
@@ -407,6 +417,7 @@
       <EnableEnhancedInstructionSet Condition="'$(Platform)'=='x64'">AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
     </ClCompile>
     <ClCompile Include="third_party\whisper\ggml-backend.c">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <TreatWarningAsError>false</TreatWarningAsError>
@@ -415,6 +426,7 @@
       <EnableEnhancedInstructionSet Condition="'$(Platform)'=='x64'">AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
     </ClCompile>
     <ClCompile Include="third_party\whisper\ggml-quants.c">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <TreatWarningAsError>false</TreatWarningAsError>
@@ -423,6 +435,7 @@
       <EnableEnhancedInstructionSet Condition="'$(Platform)'=='x64'">AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
     </ClCompile>
     <ClCompile Include="third_party\whisper\whisper.cpp">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <TreatWarningAsError>false</TreatWarningAsError>
@@ -480,6 +493,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="BackgroundBlur.cpp">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Use</PrecompiledHeader>
@@ -517,6 +531,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\ZoomItBreak\BreakTimer.h" />
+    <ClInclude Include="AiFeatures.h" />
     <ClInclude Include="AudioSampleGenerator.h" />
     <ClInclude Include="AudioSamplePacer.h" />
     <ClInclude Include="AudioQueueLimits.h" />

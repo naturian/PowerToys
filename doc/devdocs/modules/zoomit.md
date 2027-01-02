@@ -152,6 +152,11 @@ The integration of ZoomIt into PowerToys involved these key steps:
 
 ### Snip With Dictation
 
+> This fork builds ZoomIt without its machine-learning features (dictation, webcam
+> background blur/replacement and RNNoise noise cancellation). `PowerToysEnableAI` in
+> `Directory.Build.props` turns them back on; see `ZoomIt\AiFeatures.h`. The rest of this
+> section describes the upstream feature.
+
 Enable dictation in ZoomIt's SNIP options, then `Ctrl+6` and start dragging. Tapping `Space`
 at any point during the drag opens the microphone, and on mouse up the captured image and
 the transcription are published together. A single paste then delivers a screenshot plus a

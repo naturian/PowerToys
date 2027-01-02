@@ -16,7 +16,10 @@
 #include <vector>
 #include <string>
 #include <cstdint>
+#include "AiFeatures.h"
+#if ZOOMIT_ENABLE_AI
 #include <winrt/Windows.AI.MachineLearning.h>
+#endif // ZOOMIT_ENABLE_AI
 
 // Background processing mode for the webcam overlay.
 enum class WebcamBackgroundMode : uint32_t
@@ -26,6 +29,7 @@ enum class WebcamBackgroundMode : uint32_t
     Image = 2,  // Replace background with a user-chosen image
 };
 
+#if ZOOMIT_ENABLE_AI
 class BackgroundBlur
 {
 public:
@@ -158,3 +162,28 @@ private:
     // Model-resolution previous mask for GPU path temporal smoothing.
     std::vector<float>      m_prevModelMask;
 };
+#else
+// Same read interface without segmentation. WebcamCapture never creates one, so
+// its background branches are not taken.
+class BackgroundBlur
+{
+public:
+    bool IsInitialized() const { return false; }
+    bool HasBackgroundImage() const { return false; }
+    bool HasCachedMask() const { return false; }
+    bool Apply( uint8_t*, uint32_t, uint32_t, int = 21 ) { return false; }
+    bool ApplyImageReplacement( uint8_t*, uint32_t, uint32_t ) { return false; }
+    bool RunSegmentationOnly( const uint8_t*, uint32_t, uint32_t ) { return false; }
+    const std::vector<float>& GetMask() const { return m_mask; }
+    uint32_t GetMaskWidth() const { return 0; }
+    uint32_t GetMaskHeight() const { return 0; }
+    const std::vector<float>& GetModelMask() const { return m_mask; }
+    int64_t GetModelMaskWidth() const { return 0; }
+    int64_t GetModelMaskHeight() const { return 0; }
+    const std::vector<uint8_t>& GetBlurredFrame() const { return m_frame; }
+
+private:
+    std::vector<float>      m_mask;
+    std::vector<uint8_t>    m_frame;
+};
+#endif // ZOOMIT_ENABLE_AI

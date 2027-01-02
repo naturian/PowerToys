@@ -23,9 +23,12 @@
 #include "ImageEncoder.h"
 #include "ZoomAnimation.h"
 #include "ClipboardPayload.h"
+#include "AiFeatures.h"
+#if ZOOMIT_ENABLE_AI
 #include "PasteChaperone.h"
 #include "DictationSession.h"
 #include "DictationBadge.h"
+#endif // ZOOMIT_ENABLE_AI
 #include <wtsapi32.h>
 #include <tlhelp32.h>
 #include <vector>
@@ -192,6 +195,7 @@ DWORD   g_SnipPanoramaSaveToggleMod;
 DWORD   g_MirrorToggleMod;
 DWORD   g_SnipDictateToggleMod;
 
+#if ZOOMIT_ENABLE_AI
 // Set immediately before dispatching a dictation snip. When true, the
 // microphone opens as soon as the selection drag begins.
 BOOL g_SnipDictateAutoStart = FALSE;
@@ -203,6 +207,7 @@ static DictationSession& GetDictationSession()
     static DictationSession* session = new DictationSession();
     return *session;
 }
+#endif // ZOOMIT_ENABLE_AI
 
 BOOLEAN	g_ZoomOnLiveZoom = FALSE;
 DWORD	g_PenWidth = PEN_WIDTH;
@@ -2984,6 +2989,7 @@ INT_PTR CALLBACK WebcamSettingsProc( HWND hDlg, UINT message, WPARAM wParam, LPA
             SendMessage( GetDlgItem( hDlg, IDC_WEBCAM_SHAPE ), CB_SETCURSEL, g_WebcamShape, 0 );
         }
 
+#if ZOOMIT_ENABLE_AI
         // Populate background mode combo
         {
             HWND hBgMode = GetDlgItem( hDlg, IDC_WEBCAM_BG_MODE );
@@ -2993,6 +2999,7 @@ INT_PTR CALLBACK WebcamSettingsProc( HWND hDlg, UINT message, WPARAM wParam, LPA
             SendMessage( hBgMode, CB_SETCURSEL, g_WebcamBackgroundMode, 0 );
             SetDlgItemText( hDlg, IDC_WEBCAM_BG_IMAGE, g_WebcamBackgroundImage );
         }
+#endif // ZOOMIT_ENABLE_AI
 
         // Initialize brightness slider
         {
@@ -3027,9 +3034,11 @@ INT_PTR CALLBACK WebcamSettingsProc( HWND hDlg, UINT message, WPARAM wParam, LPA
             bool isFullScreen = g_WebcamSize == 4;
             EnableWindow( GetDlgItem( hDlg, IDC_WEBCAM_SHAPE_LABEL ), !isFullScreen );
             EnableWindow( GetDlgItem( hDlg, IDC_WEBCAM_SHAPE ), !isFullScreen );
+#if ZOOMIT_ENABLE_AI
             bool isImageMode = g_WebcamBackgroundMode == 2;
             EnableWindow( GetDlgItem( hDlg, IDC_WEBCAM_BG_IMAGE ), isImageMode );
             EnableWindow( GetDlgItem( hDlg, IDC_WEBCAM_BG_BROWSE ), isImageMode );
+#endif // ZOOMIT_ENABLE_AI
         }
 
         // DPI scaling
@@ -3120,6 +3129,7 @@ INT_PTR CALLBACK WebcamSettingsProc( HWND hDlg, UINT message, WPARAM wParam, LPA
             EnableWindow( GetDlgItem( hDlg, IDC_WEBCAM_SHAPE_LABEL ), !isFullScreen );
             EnableWindow( GetDlgItem( hDlg, IDC_WEBCAM_SHAPE ), !isFullScreen );
         }
+#if ZOOMIT_ENABLE_AI
         // Handle background mode combo change — show/hide browse controls
         if( HIWORD(wParam) == CBN_SELCHANGE && LOWORD(wParam) == IDC_WEBCAM_BG_MODE )
         {
@@ -3127,8 +3137,10 @@ INT_PTR CALLBACK WebcamSettingsProc( HWND hDlg, UINT message, WPARAM wParam, LPA
             EnableWindow( GetDlgItem( hDlg, IDC_WEBCAM_BG_IMAGE ), isImageMode );
             EnableWindow( GetDlgItem( hDlg, IDC_WEBCAM_BG_BROWSE ), isImageMode );
         }
+#endif // ZOOMIT_ENABLE_AI
 
         switch( LOWORD(wParam) ) {
+#if ZOOMIT_ENABLE_AI
         case IDC_WEBCAM_BG_BROWSE:
         {
             auto openDialog = wil::CoCreateInstance<IFileOpenDialog>( CLSID_FileOpenDialog );
@@ -3184,13 +3196,16 @@ INT_PTR CALLBACK WebcamSettingsProc( HWND hDlg, UINT message, WPARAM wParam, LPA
             pEvents->Release();
             break;
         }
+#endif // ZOOMIT_ENABLE_AI
 
         case IDOK:
             g_WebcamPosition = static_cast<DWORD>(SendMessage( GetDlgItem( hDlg, IDC_WEBCAM_POSITION ), CB_GETCURSEL, 0, 0 ));
             g_WebcamSize = static_cast<DWORD>(SendMessage( GetDlgItem( hDlg, IDC_WEBCAM_SIZE ), CB_GETCURSEL, 0, 0 ));
             g_WebcamShape = static_cast<DWORD>(SendMessage( GetDlgItem( hDlg, IDC_WEBCAM_SHAPE ), CB_GETCURSEL, 0, 0 ));
+#if ZOOMIT_ENABLE_AI
             g_WebcamBackgroundMode = static_cast<DWORD>(SendMessage( GetDlgItem( hDlg, IDC_WEBCAM_BG_MODE ), CB_GETCURSEL, 0, 0 ));
             GetDlgItemText( hDlg, IDC_WEBCAM_BG_IMAGE, g_WebcamBackgroundImage, MAX_PATH );
+#endif // ZOOMIT_ENABLE_AI
             g_WebcamBrightness = static_cast<DWORD>(SendMessage( GetDlgItem( hDlg, IDC_WEBCAM_BRIGHTNESS_SLIDER ), TBM_GETPOS, 0, 0 ));
             {
                 int wcIndex = static_cast<int>(SendMessage( GetDlgItem( hDlg, IDC_WEBCAM_DEVICE ), CB_GETCURSEL, 0, 0 ));
@@ -3722,9 +3737,11 @@ void RegisterAllHotkeys(HWND hWnd)
     if (g_SnipOcrToggleKey) {
         registerHotkey( SNIP_OCR_HOTKEY, g_SnipOcrToggleMod, g_SnipOcrToggleKey & 0xFF );
     }
+#if ZOOMIT_ENABLE_AI
     if (g_SnipDictateEnabled && g_SnipDictateToggleKey) {
         registerHotkey( SNIP_DICTATE_HOTKEY, g_SnipDictateToggleMod, g_SnipDictateToggleKey & 0xFF );
     }
+#endif // ZOOMIT_ENABLE_AI
     if (g_RecordToggleKey) {
         registerHotkey( RECORD_HOTKEY, g_RecordToggleMod | MOD_NOREPEAT, g_RecordToggleKey & 0xFF );
         UINT cropMod = g_RecordToggleMod ^ MOD_SHIFT;
@@ -5211,8 +5228,10 @@ INT_PTR CALLBACK OptionsProc( HWND hDlg, UINT message,
         if( g_SnipPanoramaToggleKey) SendMessage( GetDlgItem( g_OptionsTabs[PANORAMA_PAGE].hPage, IDC_SNIP_PANORAMA_HOTKEY), HKM_SETHOTKEY, g_SnipPanoramaToggleKey, 0 );
         if( g_SnipPanoramaSaveToggleKey) SendMessage( GetDlgItem( g_OptionsTabs[PANORAMA_PAGE].hPage, IDC_SNIP_PANORAMA_SAVE_HOTKEY), HKM_SETHOTKEY, g_SnipPanoramaSaveToggleKey, 0 );
         if( g_SnipOcrToggleKey) SendMessage( GetDlgItem( g_OptionsTabs[SNIP_PAGE].hPage, IDC_SNIP_OCR_HOTKEY), HKM_SETHOTKEY, g_SnipOcrToggleKey, 0 );
+#if ZOOMIT_ENABLE_AI
         CheckDlgButton( g_OptionsTabs[SNIP_PAGE].hPage, IDC_SNIP_DICTATE_ENABLED,
             g_SnipDictateEnabled ? BST_CHECKED : BST_UNCHECKED );
+#endif // ZOOMIT_ENABLE_AI
         if( g_MirrorToggleKey) SendMessage( GetDlgItem( g_OptionsTabs[MIRROR_PAGE].hPage, IDC_MIRROR_HOTKEY), HKM_SETHOTKEY, g_MirrorToggleKey, 0 );
         CheckDlgButton( g_OptionsTabs[MIRROR_PAGE].hPage, IDC_MIRROR_TRACK_WINDOW,
             g_MirrorTrackWindow ? BST_CHECKED: BST_UNCHECKED );
@@ -5696,8 +5715,10 @@ INT_PTR CALLBACK OptionsProc( HWND hDlg, UINT message,
             newSnipDictateToggleMod = GetKeyMod( newSnipDictateToggleKey );
             newMirrorToggleMod = GetKeyMod( newMirrorToggleKey );
 
+#if ZOOMIT_ENABLE_AI
             g_SnipDictateEnabled =
                 IsDlgButtonChecked( g_OptionsTabs[SNIP_PAGE].hPage, IDC_SNIP_DICTATE_ENABLED ) == BST_CHECKED;
+#endif // ZOOMIT_ENABLE_AI
 
             g_SliderZoomLevel = static_cast<int>(SendMessage( GetDlgItem(g_OptionsTabs[ZOOM_PAGE].hPage, IDC_ZOOM_SLIDER), TBM_GETPOS, 0, 0 ));
             g_DemoTypeSpeedSlider = static_cast<int>(SendMessage( GetDlgItem( g_OptionsTabs[DEMOTYPE_PAGE].hPage, IDC_DEMOTYPE_SPEED_SLIDER ), TBM_GETPOS, 0, 0 ));
@@ -5811,6 +5832,7 @@ INT_PTR CALLBACK OptionsProc( HWND hDlg, UINT message,
                 break;
 
             }
+#if ZOOMIT_ENABLE_AI
             else if (g_SnipDictateEnabled && newSnipDictateToggleKey &&
                 !RegisterHotKey(GetParent(hDlg), SNIP_DICTATE_HOTKEY, newSnipDictateToggleMod, newSnipDictateToggleKey & 0xFF)) {
 
@@ -5820,6 +5842,7 @@ INT_PTR CALLBACK OptionsProc( HWND hDlg, UINT message,
                 break;
 
             }
+#endif // ZOOMIT_ENABLE_AI
             else if( UINT cropMod = newRecordToggleMod ^ MOD_SHIFT, windowMod = newRecordToggleMod ^ MOD_ALT; newRecordToggleKey &&
                 (!RegisterHotKey(GetParent(hDlg), RECORD_HOTKEY, newRecordToggleMod | MOD_NOREPEAT, newRecordToggleKey & 0xFF) ||
                 (cropMod != 0 && !RegisterHotKey(GetParent(hDlg), RECORD_CROP_HOTKEY, cropMod | MOD_NOREPEAT, newRecordToggleKey & 0xFF)) ||
@@ -8050,6 +8073,7 @@ LRESULT APIENTRY MainWndProc(
                 showOptions = TRUE;
 
             }
+#if ZOOMIT_ENABLE_AI
             else if (g_SnipDictateEnabled && g_SnipDictateToggleKey &&
                 !RegisterHotKey(hWnd, SNIP_DICTATE_HOTKEY, g_SnipDictateToggleMod, g_SnipDictateToggleKey & 0xFF)) {
 
@@ -8058,6 +8082,7 @@ LRESULT APIENTRY MainWndProc(
                 showOptions = TRUE;
 
             }
+#endif // ZOOMIT_ENABLE_AI
             else if (g_RecordToggleKey) {
                 UINT cropMod = g_RecordToggleMod ^ MOD_SHIFT;
                 UINT windowMod = g_RecordToggleMod ^ MOD_ALT;
@@ -8394,6 +8419,7 @@ LRESULT APIENTRY MainWndProc(
             }
             else
             {
+#if ZOOMIT_ENABLE_AI
                 //
                 // When dictation is enabled every snip goes through the
                 // dictation path so that the user can arm the microphone
@@ -8402,6 +8428,9 @@ LRESULT APIENTRY MainWndProc(
                 //
                 g_SnipDictateAutoStart = g_SnipDictateEnabled && g_SnipDictateOnSnip;
                 SendMessage( hWnd, WM_COMMAND, g_SnipDictateEnabled ? IDC_COPY_CROP_DICTATE : IDC_COPY_CROP, ( zoomed ? 0 : SHALLOW_ZOOM ) );
+#else
+                SendMessage( hWnd, WM_COMMAND, IDC_COPY_CROP, ( zoomed ? 0 : SHALLOW_ZOOM ) );
+#endif // ZOOMIT_ENABLE_AI
             }
 
             // Now if we weren't zoomed, unzoom
@@ -8506,6 +8535,7 @@ LRESULT APIENTRY MainWndProc(
             break;
         }
 
+#if ZOOMIT_ENABLE_AI
         case SNIP_DICTATE_HOTKEY:
         {
 
@@ -8584,6 +8614,7 @@ LRESULT APIENTRY MainWndProc(
             }
             break;
         }
+#endif // ZOOMIT_ENABLE_AI
 
         case SAVE_IMAGE_HOTKEY:
             SendMessage(hWnd, WM_COMMAND, IDC_SAVE, 0);
@@ -11023,6 +11054,7 @@ LRESULT APIENTRY MainWndProc(
                 showOptions = TRUE;
             }
         }
+#if ZOOMIT_ENABLE_AI
         if (g_SnipDictateEnabled && g_SnipDictateToggleKey)
         {
             if (!RegisterHotKey(hWnd, SNIP_DICTATE_HOTKEY, g_SnipDictateToggleMod, g_SnipDictateToggleKey & 0xFF))
@@ -11034,6 +11066,7 @@ LRESULT APIENTRY MainWndProc(
                 showOptions = TRUE;
             }
         }
+#endif // ZOOMIT_ENABLE_AI
         if (g_RecordToggleKey)
         {
             UINT cropMod = g_RecordToggleMod ^ MOD_SHIFT;
@@ -11522,6 +11555,7 @@ LRESULT APIENTRY MainWndProc(
             break;
         }
 
+#if ZOOMIT_ENABLE_AI
         case IDC_COPY_CROP_DICTATE:
         {
             if( !g_SnipDictateEnabled )
@@ -11751,6 +11785,7 @@ LRESULT APIENTRY MainWndProc(
             DeleteDC( hSaveDc );
             break;
         }
+#endif // ZOOMIT_ENABLE_AI
 
         case IDC_DRAW:
             PostMessage( hWnd, WM_HOTKEY, DRAW_HOTKEY, 1 );
@@ -12999,10 +13034,12 @@ void ZoomIt_DispatchCommand(ZoomItCommand cmd)
         post_hotkey(SNIP_OCR_HOTKEY);
         Trace::ZoomItActivateSnipOcr();
         break;
+#if ZOOMIT_ENABLE_AI
     case ZoomItCommand::SnipDictate:
         post_hotkey(SNIP_DICTATE_HOTKEY);
         Trace::ZoomItActivateSnipDictate();
         break;
+#endif // ZOOMIT_ENABLE_AI
     case ZoomItCommand::Record:
         post_hotkey(RECORD_HOTKEY);
         Trace::ZoomItActivateRecord();
@@ -13344,7 +13381,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance
                     ZoomIt_DispatchCommand(ZoomItCommand::SnipOcr);
                     break;
                 case WAIT_OBJECT_0 + 8:
+#if ZOOMIT_ENABLE_AI
                     ZoomIt_DispatchCommand(ZoomItCommand::SnipDictate);
+#endif // ZOOMIT_ENABLE_AI
                     break;
                 case WAIT_OBJECT_0 + 9:
                     ZoomIt_DispatchCommand(ZoomItCommand::Record);
@@ -13365,8 +13404,10 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance
     }
     int retCode = (int) msg.wParam;
 
+#if ZOOMIT_ENABLE_AI
     // Tears down the paste chaperone's hook thread if a sequence is still armed.
     PasteChaperone::Cancel();
+#endif // ZOOMIT_ENABLE_AI
 
     g_running = FALSE;
 

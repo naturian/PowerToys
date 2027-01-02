@@ -2421,6 +2421,9 @@ litigation is filed.
 
 ## Utility: ZoomIt
 
+The default build of this fork does not contain whisper.cpp or the Whisper model. The
+notices below apply to the source files in the repository.
+
 ### whisper.cpp and OpenAI Whisper model
 
 **Source:** https://github.com/ggerganov/whisper.cpp
