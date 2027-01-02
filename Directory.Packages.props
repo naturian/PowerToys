@@ -83,6 +83,10 @@
     <PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.6.5" />
     <PackageVersion Include="Microsoft.WindowsAppSDK.Foundation" Version="2.6.5" />
     <PackageVersion Include="Microsoft.WindowsAppSDK.AI" Version="2.6.5" />
+    <!-- The next three are only referenced by src\NoAI.targets, to exclude them. Keep them at the versions Microsoft.WindowsAppSDK resolves. -->
+    <PackageVersion Include="Microsoft.WindowsAppSDK.ML" Version="2.6.5" />
+    <PackageVersion Include="Microsoft.WindowsAppSDK.Search" Version="2.6.5" />
+    <PackageVersion Include="Microsoft.Windows.AI.MachineLearning" Version="2.4.89" />
     <PackageVersion Include="Microsoft.WindowsAppSDK.Runtime" Version="2.6.5" />
     <PackageVersion Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="2.0.9" />
     <PackageVersion Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.39" />

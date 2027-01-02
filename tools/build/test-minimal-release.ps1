@@ -11,6 +11,7 @@ if (-not $RepoRoot)
     $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 }
 $failures = [System.Collections.Generic.List[string]]::new()
+. (Join-Path $PSScriptRoot 'AiPayload.ps1')
 
 function Add-Failure([string]$Message)
 {
@@ -275,6 +276,11 @@ if ($BuildRoot)
                 break
             }
         }
+    }
+
+    foreach ($aiFile in Get-AiPayload $resolvedBuildRoot)
+    {
+        Add-Failure "AI component in package: $aiFile"
     }
 
     if ($expectedVersion)

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Single switch for the machine-learning features of ZoomIt. See ZoomIt\AiFeatures.h. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ZoomItEnableAI Condition="'$(ZoomItEnableAI)' == ''">$(PowerToysEnableAI)</ZoomItEnableAI>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(ZoomItEnableAI)' == 'true'">
+    <ClCompile>
+      <PreprocessorDefinitions>ZOOMIT_ENABLE_AI=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>ZOOMIT_ENABLE_AI=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+</Project>

@@ -1,7 +1,10 @@
 #pragma once
 
 #include "LoopbackCapture.h"
+#include "AiFeatures.h"
+#if ZOOMIT_ENABLE_AI
 #include "NoiseSuppressor.h"
+#endif
 
 #include <atomic>
 #include <deque>
@@ -101,7 +104,9 @@ private:
     bool m_captureSystemAudio = true;
     bool m_mixMicrophoneMono = false;
     bool m_useNoiseCancellation = false;
+#if ZOOMIT_ENABLE_AI
     std::unique_ptr<NoiseSuppressor> m_noiseSuppressor;
+#endif
 
     // Timestamp rebasing: audio RelativeTime → video SystemRelativeTime domain.
     // Without this, the transcoder sees audio timestamps (~350ms) far below video

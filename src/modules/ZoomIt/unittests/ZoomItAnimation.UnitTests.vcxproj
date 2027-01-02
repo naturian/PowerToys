@@ -28,42 +28,58 @@
       <AdditionalDependencies>runtimeobject.lib;gdiplus.lib;dwmapi.lib;comctl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
+  <Import Project="..\ZoomItAi.props" />
   <ItemGroup>
     <ClCompile Include="..\ZoomIt\ZoomAnimation.cpp" />
     <ClCompile Include="ZoomAnimationTests.cpp" />
     <ClCompile Include="AudioSamplePacerTests.cpp" />
-    <ClCompile Include="..\ZoomIt\DictationBadge.cpp" />
-    <ClCompile Include="DictationBadgeTests.cpp" />
-    <ClCompile Include="DictationFinalizationTests.cpp" />
-    <ClCompile Include="PasteChaperoneTests.cpp" />
+    <ClCompile Include="..\ZoomIt\DictationBadge.cpp">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="DictationBadgeTests.cpp">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="DictationFinalizationTests.cpp">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="PasteChaperoneTests.cpp">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="DemoTypeClipboardTests.cpp" />
     <ClCompile Include="RegistryTests.cpp" />
-    <ClCompile Include="WhisperLanguageTests.cpp" />
+    <ClCompile Include="WhisperLanguageTests.cpp">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="..\ZoomIt\third_party\whisper\whisper.cpp">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <TreatWarningAsError>false</TreatWarningAsError>
       <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <EnablePREfast>false</EnablePREfast>
     </ClCompile>
     <ClCompile Include="..\ZoomIt\third_party\whisper\ggml.c">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <TreatWarningAsError>false</TreatWarningAsError>
       <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <EnablePREfast>false</EnablePREfast>
     </ClCompile>
     <ClCompile Include="..\ZoomIt\third_party\whisper\ggml-alloc.c">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <TreatWarningAsError>false</TreatWarningAsError>
       <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <EnablePREfast>false</EnablePREfast>
     </ClCompile>
     <ClCompile Include="..\ZoomIt\third_party\whisper\ggml-backend.c">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <TreatWarningAsError>false</TreatWarningAsError>
       <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <EnablePREfast>false</EnablePREfast>
     </ClCompile>
     <ClCompile Include="..\ZoomIt\third_party\whisper\ggml-quants.c">
+      <ExcludedFromBuild Condition="'$(ZoomItEnableAI)' != 'true'">true</ExcludedFromBuild>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <TreatWarningAsError>false</TreatWarningAsError>
       <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>

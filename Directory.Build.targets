@@ -72,6 +72,8 @@
     <NoWarn>$(NoWarn);CS8305;SA1500;CA1852</NoWarn>
   </PropertyGroup>
 
+  <Import Project="$(RepoRoot)src\NoAI.targets" Condition="'$(PowerToysEnableAI)' != 'true'" />
+
   <!-- Skipped test projects when BuildTests=false: no-op build and remove references.
        This must be in targets (not props) so it runs AFTER the project file adds its items. -->
   <PropertyGroup Condition="'$(_IsSkippedTestProject)' == 'true'">

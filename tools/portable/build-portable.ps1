@@ -8,6 +8,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+. (Join-Path $repoRoot 'tools\build\AiPayload.ps1')
 if (-not $OutputRoot) { $OutputRoot = Join-Path $repoRoot ('artifacts\portable\' + (Get-Date -Format 'yyyyMMdd-HHmmss')) }
 $OutputRoot = [IO.Path]::GetFullPath($OutputRoot)
 if ((Test-Path -LiteralPath $OutputRoot) -and -not $Resume) { throw "Use a new output directory: $OutputRoot" }
@@ -179,6 +180,8 @@ Quellcode und Lizenzen: https://github.com/naturian/PowerToys
     {
         Copy-Item -LiteralPath (Join-Path $repoRoot $notice) -Destination $destination
     }
+    $aiFiles = @(Get-AiPayload $destination)
+    if ($aiFiles.Count) { throw "AI components in $module package: $($aiFiles -join ', ')" }
     $files = @(Get-ChildItem -LiteralPath $destination -Recurse -File | Where-Object { $_.Name -ne 'package-manifest.json' } | ForEach-Object {
         [pscustomobject][ordered]@{ path = $_.FullName.Substring($destination.TrimEnd('\').Length + 1); bytes = $_.Length; sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash }
     })

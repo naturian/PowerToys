@@ -1,0 +1,76 @@
+<Project>
+  <!--
+    Keeps machine-learning features, libraries and models out of every build unless PowerToysEnableAI=true.
+    Imported at the end of Directory.Build.targets, so it runs after the items of the project file and the project
+    files themselves can stay as they are upstream. Code is switched with the POWERTOYS_NO_AI constant; the ZoomIt
+    sources are selected in src\modules\ZoomIt\ZoomItAi.props.
+  -->
+  <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
+    <DefineConstants>$(DefineConstants);POWERTOYS_NO_AI</DefineConstants>
+  </PropertyGroup>
+
+  <!--
+    The Microsoft.WindowsAppSDK metapackage brings the AI, ML (ONNX Runtime) and Search components into every
+    self-contained app. A direct reference that excludes all assets keeps them out of the output and the app manifest.
+    The two command-line tools get the metapackage through a project reference only.
+  -->
+  <PropertyGroup>
+    <_ReferencesWindowsAppSdkThroughProject Condition="'$(MSBuildProjectName)' == 'AdvancedPaste.CLI' or '$(MSBuildProjectName)' == 'ImageResizerCLI'">true</_ReferencesWindowsAppSdkThroughProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <_WindowsAppSdkReference Include="@(PackageReference->WithMetadataValue('Identity', 'Microsoft.WindowsAppSDK'))" />
+    <_WindowsAppSdkReference Include="Microsoft.WindowsAppSDK" Condition="'$(_ReferencesWindowsAppSdkThroughProject)' == 'true'" />
+    <PackageReference Remove="Microsoft.WindowsAppSDK.AI" />
+    <PackageReference Include="@(_WindowsAppSdkReference->'Microsoft.WindowsAppSDK.AI')" ExcludeAssets="all" GeneratePathProperty="false" />
+    <PackageReference Include="@(_WindowsAppSdkReference->'Microsoft.WindowsAppSDK.ML')" ExcludeAssets="all" GeneratePathProperty="false" />
+    <PackageReference Include="@(_WindowsAppSdkReference->'Microsoft.WindowsAppSDK.Search')" ExcludeAssets="all" GeneratePathProperty="false" />
+    <PackageReference Include="@(_WindowsAppSdkReference->'Microsoft.Windows.AI.MachineLearning')" ExcludeAssets="all" GeneratePathProperty="false" />
+  </ItemGroup>
+
+  <!-- Advanced Paste: no AI providers. NoAiServices.cs takes the place of the excluded services. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'AdvancedPaste' or '$(MSBuildProjectName)' == 'AdvancedPaste.Engine'">
+    <PackageReference Remove="OpenAI" />
+    <PackageReference Remove="System.ClientModel" />
+    <PackageReference Remove="Microsoft.SemanticKernel" />
+    <PackageReference Remove="Microsoft.SemanticKernel.Connectors.AzureAIInference" />
+    <PackageReference Remove="Microsoft.SemanticKernel.Connectors.Google" />
+    <PackageReference Remove="Microsoft.SemanticKernel.Connectors.MistralAI" />
+    <PackageReference Remove="Microsoft.SemanticKernel.Connectors.Ollama" />
+    <ProjectReference Remove="$(RepoRoot)src\common\LanguageModelProvider\LanguageModelProvider.csproj" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'AdvancedPaste.Engine'">
+    <_AdvancedPasteSources>$(RepoRoot)src\modules\AdvancedPaste\AdvancedPaste\</_AdvancedPasteSources>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'AdvancedPaste.Engine'">
+    <Compile Remove="$(_AdvancedPasteSources)PhiSilicaLafHelper.cs" />
+    <Compile Remove="$(_AdvancedPasteSources)Helpers\AIServiceUsageHelper.cs" />
+    <Compile Remove="$(_AdvancedPasteSources)Helpers\KernelExtensions.cs" />
+    <Compile Remove="$(_AdvancedPasteSources)Services\AdvancedAIKernelService.cs" />
+    <Compile Remove="$(_AdvancedPasteSources)Services\KernelServiceBase.cs" />
+    <Compile Remove="$(_AdvancedPasteSources)Services\OpenAI\*.cs" />
+    <Compile Remove="$(_AdvancedPasteSources)Services\CustomActions\CustomActionTransformService.cs" />
+    <Compile Remove="$(_AdvancedPasteSources)Services\CustomActions\*PasteProvider.cs" />
+    <Compile Remove="$(_AdvancedPasteSources)Services\CustomActions\PasteAIConfig.cs" />
+    <Compile Remove="$(_AdvancedPasteSources)Services\CustomActions\*PasteAIProviderFactory.cs" />
+    <Compile Remove="$(_AdvancedPasteSources)Services\CustomActions\PasteAIProviderRegistration.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'AdvancedPaste.UnitTests'">
+    <Compile Remove="ServicesTests\AIServiceBatchIntegrationTests.cs" />
+    <Compile Remove="ServicesTests\KernelProviderRoutingTests.cs" />
+    <Compile Remove="ServicesTests\KernelServiceIntegrationTests.cs" />
+    <Compile Remove="ServicesTests\PromptModerationServiceTests.cs" />
+    <Compile Remove="ServicesTests\ProviderPolicyBoundaryTests.cs" />
+    <Compile Remove="ServicesTests\SemanticKernelPasteProviderTests.cs" />
+  </ItemGroup>
+
+  <!-- Settings: the Foundry Local picker of the Advanced Paste page finds no models (Settings.UI\NoAI). -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'PowerToys.Settings'">
+    <ProjectReference Remove="$(RepoRoot)src\common\LanguageModelProvider\LanguageModelProvider.csproj" />
+    <Compile Include="$(RepoRoot)src\common\LanguageModelProvider\HardwareAccelerator.cs" Link="NoAI\HardwareAccelerator.cs" />
+  </ItemGroup>
+
+  <!-- Image Resizer: super resolution is already disabled upstream. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'ImageResizerUI'">
+    <Compile Remove="Services\WinAiSuperResolutionService.cs" />
+  </ItemGroup>
+</Project>

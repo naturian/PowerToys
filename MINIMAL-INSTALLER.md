@@ -40,8 +40,13 @@ Mouse Pointer Crosshairs. The output filter removes unselected modules before Wi
 Advanced Paste blocks Paste with AI, including attempts to enable it through existing or
 manually edited settings. The shared Advanced Paste engine blocks all AI providers,
 including local models. The Advanced Paste CLI and PATH shims are excluded from the installer.
-CursorHide and Mouse Button Lock are also excluded. ZoomIt's offline dictation follows the
-upstream default of disabled. Users can enable it, which gives it access to the microphone.
+CursorHide and Mouse Button Lock are also excluded. ZoomIt is built without its machine-learning
+features: the code and models for dictation, the webcam background and microphone noise
+cancellation are not in the executable.
+
+The same switch, `PowerToysEnableAI` (default `false` in `Directory.Build.props`), keeps the AI
+libraries and models out of the minimal installer and the standalone packages.
+`src/NoAI.targets` holds the exclusions, and the packaging scripts fail if such a file comes back.
 
 ## Module selection
 

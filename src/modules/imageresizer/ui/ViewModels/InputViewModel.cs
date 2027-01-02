@@ -188,6 +188,10 @@ namespace ImageResizer.ViewModels
                 ModelStatusMessage = ResourceLoaderInstance.GetString("Input_AiModelDownloading");
                 NotifyAiStateChanged();
 
+#if POWERTOYS_NO_AI
+                await Task.CompletedTask;
+                ModelStatusMessage = ResourceLoaderInstance.GetString("Input_AiModelDownloadFailed");
+#else
                 var result = await WinAiSuperResolutionService.EnsureModelReadyAsync();
 
                 if (result?.Status == Microsoft.Windows.AI.AIFeatureReadyResultState.Success)
@@ -209,6 +213,7 @@ namespace ImageResizer.ViewModels
                 {
                     ModelStatusMessage = ResourceLoaderInstance.GetString("Input_AiModelDownloadFailed");
                 }
+#endif
             }
             catch (Exception ex)
             {
